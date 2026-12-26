@@ -664,7 +664,7 @@ a{color:inherit;text-decoration:none}
       <a class="nav-pill" href="#plan54">54 días</a>
       <a class="nav-pill" href="#roleplays">IA</a>
       <a class="nav-pill" href="#vocab">Vocab</a>
-      <a class="nav-pill accent" href="./#expresiones">Como nativo</a>
+      <a class="nav-pill accent" href="./#expresiones">Nativo</a>
     </nav>
   </div>
 </header>
@@ -900,3 +900,666 @@ a{color:inherit;text-decoration:none}
 
     <div class="vocab-controls">
       <div class="vocab-tabs" id="vocabTabs" role="tablist"></div>
+      <button type="button" class="quiz-toggle" id="quizToggle">
+        <svg class="ic ic-sm"><use href="#i-eye"/></svg><span>Modo repaso</span>
+      </button>
+    </div>
+
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <span class="note-script">You've got this, Eli — nos vemos en Jerusalén</span>
+    <div>Guardado local exclusivo en <strong>ql_israel_v1</strong> · Sin tocar tu cuaderno ni tu avance de 4B/5A.</div>
+    <div class="foot-links">
+      <a href="./">Volver a mi app</a>
+      <a href="./#expresiones">Expresiones como nativo</a>
+      <a href="#inicio">Subir al inicio</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+var STORAGE_KEY = 'ql_israel_v1';
+
+// Start date: Dec 26, 2026 (Day 1) -> Feb 17, 2027 (Day 54). Target arrival/start: Feb 18, 2027.
+var START_Y = 2026, START_M = 11, START_D = 26; // month is 0-indexed (11 = Dec)
+var TARGET_Y = 2027, TARGET_M = 1, TARGET_D = 18; // Feb 18, 2027
+
+var DAYS_ES = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+var MONTHS_ES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+function dateForDay(dayNum){
+  return new Date(START_Y, START_M, START_D + (dayNum - 1));
+}
+function fmtDate(d){
+  return DAYS_ES[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_ES[d.getMonth()];
+}
+function getTodayDayNum(){
+  var now = new Date();
+  var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var startMid = new Date(START_Y, START_M, START_D);
+  var diff = Math.round((todayMid - startMid) / 86400000) + 1;
+  return diff;
+}
+
+// Load & save state
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var obj = JSON.parse(raw);
+      if(obj && typeof obj === 'object'){
+        obj.checks = obj.checks || {};
+        obj.notes = obj.notes || {};
+        return obj;
+      }
+    }
+  }catch(e){}
+  return { checks:{}, notes:{} };
+}
+var state = loadState();
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+// Weeks metadata (Semana 1-6 = 7 days each, Semana 7 = 12 days final immersion: Feb 6 - Feb 17)
+var WEEKS = [
+  { id:1, label:'Sem 1', range:'26 dic – 1 ene', phase:'Fase 1 · Base rápida y oído', start:1, end:7 },
+  { id:2, label:'Sem 2', range:'2 – 8 ene', phase:'Fase 1 · Base rápida y oído', start:8, end:14 },
+  { id:3, label:'Sem 3', range:'9 – 15 ene', phase:'Fase 2 · Viaje y vida diaria', start:15, end:21 },
+  { id:4, label:'Sem 4', range:'16 – 22 ene', phase:'Fase 2 · Viaje y vida diaria', start:22, end:28 },
+  { id:5, label:'Sem 5', range:'23 – 29 ene', phase:'Fase 3 · Clases bíblicas', start:29, end:35 },
+  { id:6, label:'Sem 6', range:'30 ene – 5 feb', phase:'Fase 3 · Conversación profunda', start:36, end:42 },
+  { id:7, label:'Sem 7', range:'6 – 17 feb', phase:'Fase 4 · Inmersión total (12 días)', start:43, end:54 }
+];
+
+// All 54 days: [focus, aiTopic, listeningTask, qlAppTask, productionTask]
+var PLAN = [
+  // SEMANA 1 (Días 1–7): Base rápida y oído
+  ["Presentación personal y meta en Jerusalén", "Roleplay #1: Preséntate con una compañera de CCBC (nombre, México, por qué vas a Israel).", "Enseñanza corta de Calvary Chapel (10 min) con subtítulos en inglés; repite 5 frases en voz alta.", "QL 5A: 20 min de avance + Como nativo: grupo 'En una sola' (audio normal y lento).", "Escribe 6–8 líneas sin traductor presentándote y contando qué esperas de CCBC."],
+  ["Presente simple y rutina diaria sin dudar", "Cuéntale a la IA cómo es tu día normal en México y pregúntale por el suyo.", "Video de rutina matutina en inglés (subtítulos EN); haz shadowing de 6 frases de hábitos.", "QL 5A: verbos diarios + Como nativo: repasa 'Del día a día' con audio lento.", "Nota de voz de 2 min describiendo tu mañana y tu noche en presente simple."],
+  ["Pasado simple: contar historias reales", "Cuéntale a la IA sobre tu graduación del Instituto Bíblico y un recuerdo especial de diciembre.", "Clip de entrevista corta (subtítulos EN); pon atención a verbos regulares (-ed) e irregulares.", "QL 5A: verbos en pasado + Como nativo: 'Debí haber' (I should've known).", "Escribe un párrafo de 8 líneas sobre el mejor momento de tu último mes."],
+  ["Preguntas rápidas con do / does / did", "Entrevista a la IA como si fuera una estudiante veterana de CCBC: hazle 10 preguntas seguidas.", "Diálogo de YouTube en inglés natural; pausa cada pregunta y repite la entonación ascendente.", "QL 5A: estructuras de pregunta + Juegos/Spelling de tu lección actual.", "Escribe 10 preguntas que realmente le harías a tus futuras compañeras en Jerusalén."],
+  ["Futuro práctico: going to vs. will", "Platica con la IA sobre tus planes para enero, tu vuelo y lo que quieres aprender en Israel.", "Video de viaje a Israel en inglés (subtítulos EN); shadowing de frases con 'I'm gonna'.", "QL 5A: futuros + Como nativo: 'En el habla' (gonna, wanna, gotta).", "Nota de voz de 2 min: 'What I'm going to do in my first week in Jerusalem'."],
+  ["Modales amables: could, would, can", "Practica pedir favores educados en un café o escuela usando 'Could you…?' y 'Would you mind…?'.", "Escena de café o recepción en inglés; imita la cortesía y el tono amable.", "QL 5A: auxiliares + Como nativo: 'Habría podido' (could've / would've).", "Escribe 6 situaciones reales donde necesites pedir ayuda cortésmente en inglés."],
+  ["Repaso Semana 1 + charla libre de 15 min", "Charla abierta con la IA mezclando presente, pasado y futuro; pide lista de tus 5 errores más repetidos.", "Re-escucha tu video favorito de esta semana pero 5 min sin ver subtítulos y luego verifica.", "QL 5A: quiz de la semana + mini quiz de Expresiones como nativo.", "Resumen de 8 líneas de lo que lograste esta semana y tus 5 palabras estrella."],
+
+  // SEMANA 2 (Días 8–14): Oído real, conectores y fluidez base
+  ["Present perfect: Have you ever…?", "Juega 'Have you ever…?' con la IA sobre viajes, comida, música y estudio bíblico.", "Charla corta en inglés; identifica cada vez que dicen 'I've been / I've never / Have you ever'.", "QL 5A: have/has + participios + Como nativo: 'Seguro que' (must've).", "Escribe 7 oraciones con cosas que ya has hecho y cosas que aún no haces ('yet')."],
+  ["Preposiciones de tiempo y lugar (in, on, at)", "Organiza con la IA un itinerario de 3 días diciendo horarios exactos, días y lugares.", "Podcast corto en inglés claro; haz shadowing marcando 'at 8, on Monday, in the morning'.", "QL 5A: repaso de preposiciones + audio de vocabulario de tu lección.", "Nota de voz de 2 min explicando tus horarios de clase, comida y estudio."],
+  ["Conectores para no quedarte callada", "Responde preguntas de la IA obligándote a usar 'actually, honestly, I mean, so, by the way'.", "Entrevista relajada en inglés; anota cómo los nativos ganan tiempo para pensar.", "QL 5A: avance de plataforma + Como nativo: vuelve a oír 'En una sola'.", "Graba 2 min opinando sobre un tema sencillo usando al menos 5 conectores."],
+  ["Describir personas, lugares y emociones", "Describe a tu familia, tu iglesia en México y tu ciudad sin usar siempre 'nice' o 'good'.", "Vlog caminando por Jerusalén (subtítulos EN); repite adjetivos descriptivos.", "QL 5A: adjetivos y vocabulario + práctica de deletreo.", "Escribe un párrafo describiendo cómo imaginas el campus y las calles de Jerusalén."],
+  ["Entender palabras que se juntan (linking)", "Pide a la IA que te dicte 8 frases rápidas con reducciones y tú las escribes y repites.", "Video sobre pronunciación natural (wanna, gonna, didn't he, call'er); shadowing 15 min.", "QL 5A: listening de la unidad + Como nativo: escucha todas en normal y lento.", "Nota de voz leyendo 8 frases naturales con ritmo fluido, sin separar palabra por palabra."],
+  ["Explicar cuando no entiendes algo", "Roleplay donde la IA habla un poco más rápido y tú pides que repita o explique de otra forma.", "Enseñanza bíblica de 12 min; detecta 3 frases donde antes te habrías perdido y repítelas.", "QL 5A: comprensión auditiva + repaso de frases útiles.", "Escribe tus 6 frases salvavidas favoritas para pedir aclaración sin pena."],
+  ["Check-in Fase 1: simulación de 15 min", "Conversación fluida de 15 min sobre tu vida, fe y planes; la IA te da puntaje de fluidez.", "Escucha un audio de 10 min en inglés tomando notas breves en inglés.", "QL 5A: repaso general de lo visto en Semanas 1–2 + quiz de Como nativo.", "Escribe en 8 líneas qué sientes que ya te sale más fácil que el 26 de diciembre."],
+
+  // SEMANA 3 (Días 15–21): Viaje, aeropuerto y migración
+  ["Check-in en aeropuerto y equipaje", "Roleplay en mostrador de aerolínea: maleta documentada, asiento, escala y puerta de embarque.", "Video 'Airport English conversation' (subtítulos EN); shadowing de preguntas del agente.", "QL 5A: avance diario + repaso de números, letras y deletreo de tu nombre.", "Escribe un diálogo corto de check-in y léelo en voz alta cambiando de voz."],
+  ["Migración en Ben Gurion (Tel Aviv) — Parte 1", "Roleplay #2: Oficial de migración en Israel preguntando motivo del viaje, fechas y CCBC.", "Video sobre llegada al aeropuerto Ben Gurion en inglés; anota vocabulario clave.", "QL 5A: avance + Como nativo: 'En el habla' para entender preguntas rápidas.", "Prepara por escrito tus respuestas claras y cortas a las 8 preguntas típicas de migración."],
+  ["Migración en Ben Gurion — Parte 2 (bajo presión)", "Repite el Roleplay #2 pero ahora la IA te hace preguntas inesperadas con tono serio y directo.", "Shadowing de respuestas calmadas y seguras en inglés (15 min).", "QL 5A: avance + práctica de fechas (February 18 to May 2) y direcciones en voz alta.", "Nota de voz de 2 min respondiendo migración sin leer tus apuntes."],
+  ["Escalas, retrasos y pedir ayuda en aeropuerto", "Roleplay: tu vuelo se retrasó o cambió de puerta y necesitas confirmar tu conexión.", "Anuncios reales de aeropuerto en inglés; identifica gate, boarding, delayed, final call.", "QL 5A: tiempos pasados y futuros + vocabulario de viaje.", "Escribe 6 preguntas urgentes para un agente de aerolínea si algo cambia."],
+  ["Transporte en Israel: tren, taxi y direcciones", "Roleplay: llegar del aeropuerto a Jerusalén, comprar boleto o confirmar tarifa con un chofer.", "Video 'Getting from Ben Gurion to Jerusalem' en inglés; repite indicaciones.", "QL 5A: avance + Como nativo: 'Del día a día'.", "Nota de voz explicando cómo llegar de un punto a otro usando turn left, across from, next to."],
+  ["Llegada al campus y reglas de convivencia", "Roleplay con el staff de CCBC: registro, cuarto, horarios, Wi-Fi y lavandería.", "Tour en inglés de un campus universitario o Bible College (subtítulos EN).", "QL 5A: modales (have to, must, can't) + repaso de vocabulario.", "Escribe 8 preguntas prácticas para tu primer día en las instalaciones de CCBC."],
+  ["Simulacro completo: México → Jerusalén", "Roleplay continuo de 20 min: aeropuerto → migración → transporte → llegada al campus.", "Vuelve a ver el video de Ben Gurion y haz shadowing de tus frases favoritas.", "QL 5A: quiz semanal + mini quiz de Como nativo.", "Escribe en 8 líneas cómo te sentiste en el simulacro y qué frase quieres pulir."],
+
+  // SEMANA 4 (Días 22–28): Vida diaria en Jerusalén
+  ["Compras en el mercado (Mahane Yehuda) y súper", "Roleplay #5: Preguntar precios, pedir cantidades, comparar productos y pagar.", "Vlog del mercado Mahane Yehuda en inglés; anota nombres de alimentos y frases.", "QL 5A: contables/incontables (how much/how many) + vocabulario.", "Escribe tu lista de compras real para tu primera semana en Jerusalén y léela en voz alta."],
+  ["Pedir café y comida como local", "Roleplay #7: Pedir café, especificar leche/hielo, preguntar ingredientes y pedir la cuenta.", "Video 'Ordering food naturally in English'; shadowing de 'Could I get… / I'll have…'.", "QL 5A: avance + Como nativo: 'En una sola' y reducciones.", "Nota de voz de 2 min pidiendo un desayuno completo y preguntando por ingredientes suaves."],
+  ["Salud y farmacia: piel sensible y digestión", "Roleplay #6: Explicar en farmacia que tienes piel muy sensible/rosácea y sensibilidad digestiva.", "Video 'At the pharmacy in English'; repite síntomas y peticiones (fragrance-free, gentle).", "QL 5A: vocabulario de cuerpo y salud + repaso de modales.", "Escribe tu ficha personal de salud en inglés (5–6 líneas) lista para mostrar o decir."],
+  ["Convivir con compañeras de cuarto (roommates)", "Roleplay: acordar horarios de sueño, orden, música, espacio y resolver un pequeño malentendido con tacto.", "Escena de serie o vlog de roommates en inglés; anota frases amables para poner límites.", "QL 5A: avance + Como nativo: 'Habría podido' y 'Debí haber'.", "Escribe 6 frases amables para comunicarte bien con tus compañeras de cuarto."],
+  ["Dinero, bancos, SIM card y compras online", "Roleplay: comprar una eSIM/SIM en Israel o preguntar por cambio de moneda y tarjeta.", "Video práctico de consejos para turistas/estudiantes en Israel (subtítulos EN).", "QL 5A: números grandes, precios y preguntas indirectas.", "Nota de voz simulando que compras tu chip de celular y preguntas cuántos gigas incluye."],
+  ["Emergencias y resolver imprevistos", "Roleplay: perdiste una llave o te equivocaste de camión; pide ayuda con calma.", "Diálogo de situaciones inesperadas en viaje; shadowing de frases claras.", "QL 5A: pasado continuo (I was walking when…) + repaso.", "Escribe 6 líneas contando cómo resolverías un imprevisto manteniendo la calma."],
+  ["Check-in Fase 2: un día completo en Jerusalén", "Roleplay encadenado: desayunar → mercado → farmacia → platicar con una amiga.", "Video de vida cotidiana en Jerusalén (15 min) con subtítulos en inglés.", "QL 5A: repaso de Semanas 3–4 + quiz de Como nativo.", "Balance en inglés (8 líneas): qué situación de viaje ya dominas mejor."],
+
+  // SEMANA 5 (Días 29–35): Clases bíblicas y vocabulario de fe
+  ["Libros de la Biblia y ubicar pasajes en inglés", "Practica con la IA decir citas rápido ('Turn to Acts chapter 1, verse 8') y nombres difíciles.", "Enseñanza de Calvary Chapel (15 min) con subtítulos EN; repite los nombres de libros y términos.", "QL 5A: avance + escucha pronunciación de palabras bíblicas clave.", "Graba 2 min leyendo en voz alta un pasaje corto (por ejemplo, Hechos 1:1–8 o Salmo 23)."],
+  ["Vocabulario bíblico esencial: gracia, pacto, discipulado", "Explica con tus palabras a la IA qué significan grace, mercy, covenant, fellowship, worship.", "Sermón corto (15 min); anota 8 palabras espirituales que se repitan mucho.", "QL 5A: avance + repaso en Como nativo.", "Escribe 8 líneas usando al menos 6 palabras bíblicas nuevas en contexto propio."],
+  ["Tomar apuntes en inglés mientras escuchas", "La IA te da una mini-enseñanza de 5 min por partes y tú le devuelves los 3 puntos clave.", "Enseñanza bíblica de 15 min: pausa cada 3 min y escribe 1 línea de resumen en inglés.", "QL 5A: indirect speech ('The teacher said that…') + repaso.", "Resume por escrito (6–8 líneas) la enseñanza que escuchaste hoy."],
+  ["Hacer preguntas y participar en clase", "Roleplay #4: Levanta la mano en clase de CCBC para pedir un ejemplo o aclarar un versículo.", "Panel o Q&A cristiano en inglés; observa cómo preguntan ('Could you clarify…?').", "QL 5A: preguntas indirectas ('I was wondering if…') + Como nativo.", "Escribe 6 preguntas modelo que puedas usar en cualquier clase bíblica."],
+  ["Orar y compartir peticiones en grupo pequeño", "Practica con la IA compartir un motivo de oración y hacer una oración sencilla y sincera en inglés.", "Devocional hablado en inglés (10–15 min); shadowing de frases de gratitud y oración.", "QL 5A: avance + vocabulario de emociones y gratitud.", "Nota de voz de 2 min compartiendo 2 motivos de gratitud y 2 peticiones de oración."],
+  ["Alabanza, música y piano en comunidad", "Platica con la IA sobre música de adoración, tocar el piano y tus canciones favoritas.", "Entrevista a un worship leader en inglés; anota palabras (chord, melody, lyrics, tempo).", "QL 5A: avance + Como nativo: 'Seguro que'.", "Escribe 7 líneas contando qué significa la música de adoración para ti."],
+  ["Repaso Semana 5: mini-clase en vivo", "Escucha un resumen bíblico de la IA, hazle 3 preguntas y da tu conclusión personal.", "Escucha 15 min de Calvary Chapel intentando seguir el hilo sin pausar tanto.", "QL 5A: quiz semanal + repaso de tus notas de los días 29–34.", "Nota de voz de 2 min resumiendo lo que más te edificó de la enseñanza de hoy."],
+
+  // SEMANA 6 (Días 36–42): Testimonio y conversación profunda
+  ["Tu testimonio — Estructura (antes, encuentro, hoy)", "Roleplay #3: Cuenta tu historia en 3 partes; la IA te ayuda a que suene cálida y natural.", "Testimonio en video de un estudiante de Bible College (subtítulos EN); shadowing 10 min.", "QL 5A: conectores narrativos (before, then, since then, now) + Como nativo.", "Escribe el borrador de tu testimonio en inglés (10–12 líneas)."],
+  ["Tu testimonio — Pulido y fluidez", "Cuenta tu testimonio a la IA sin leer; responde 4 preguntas de seguimiento de una amiga.", "Escucha otro testimonio breve; imita las pausas y la expresión emocional.", "QL 5A: avance + repaso de verbos irregulares en pasado.", "Graba una nota de voz de 2–3 min contando tu testimonio completo."],
+  ["Hablar de tu trabajo, estudios y México", "Cuéntale a la IA que eres contadora, hablas español mexicano y cómo es tu cultura.", "Entrevista cultural en inglés (subtítulos EN); anota cómo explicar costumbres propias.", "QL 5A: vocabulario profesional y cultural + Como nativo.", "Escribe 8 líneas explicando a alguien de otro país cómo es México y a qué te dedicas."],
+  ["Opinar con respeto en grupos de estudio", "Debate amable con la IA sobre un pasaje bíblico usando 'I see what you mean, In my view…'.", "Mesa redonda o podcast cristiano (15 min); shadowing de frases para coincidir o matizar.", "QL 5A: indirect speech + expresiones de opinión.", "Nota de voz de 2 min dando tu opinión sobre un tema de estudio bíblico."],
+  ["Hacer amistades profundas en el campus", "Plática de café con una amiga nueva: sueños, familia, retos, qué extrañas de casa.", "Conversación natural entre amigas en YouTube (subtítulos EN); fija el ritmo.", "QL 5A: avance + Como nativo: repaso completo de los 6 grupos.", "Escribe 8 preguntas lindas para conocer a fondo a tus compañeras de CCBC."],
+  ["Escuchar enseñanzas de 20 min sin traducir", "Cuéntale a la IA la enseñanza de 20 min que viste hoy y qué aplicación práctica te llevas.", "Enseñanza completa de 20 min (Calvary Chapel) con subtítulos EN, sin pausar cada frase.", "QL 5A: comprensión auditiva + repaso de vocabulario nuevo.", "Escribe 8 líneas con el resumen y 1 aplicación personal del mensaje."],
+  ["Check-in Fase 3: plática profunda de 20 min", "Conversación larga con la IA mezclando testimonio, clase bíblica y amistad.", "Re-escucha tus notas de voz de Semanas 1 y 6 para notar tu salto real.", "QL 5A: quiz de progreso + mini quiz de Como nativo.", "Escribe 8 líneas celebrando tu avance de 6 semanas y qué quieres pulir al final."],
+
+  // SEMANA 7 (Días 43–54): Inmersión total (12 días finales)
+  ["Día 1 de inmersión: pensar en inglés desde la mañana", "Narra a la IA toda tu mañana y tus pendientes de viaje 100% en inglés, sin español.", "Podcast o enseñanza de 20 min mientras tomas café (subtítulos EN o sin subtítulos).", "QL 5A: repaso ágil + Como nativo en velocidad normal.", "Escribe tu lista de pendientes y maleta 100% en inglés."],
+  ["Simulacro maestro: Migración + Aeropuerto", "Roleplay #2 en versión exigente: preguntas rápidas, documentos, fechas y retorno.", "Shadowing de 15 min enfocándote en claridad y seguridad de voz.", "QL 5A: repaso de números, fechas y deletreo.", "Nota de voz de 2 min respondiendo por qué vas a CCBC, dónde te quedas y cuándo regresas."],
+  ["Simulacro maestro: Primer día en CCBC", "Roleplay #1 extendido: conocer a 3 personas distintas (roommate, profesora y staff).", "Video de bienvenida de Bible College (15 min) con subtítulos EN.", "QL 5A: repaso de preguntas rápidas + Como nativo.", "Escribe 8 líneas imaginando tu diario de la primera noche en Jerusalén."],
+  ["Simulacro maestro: Vida diaria y salud", "Combina Roleplay #5, #6 y #7 en una sola sesión (mercado, farmacia y café).", "Vlog caminando por Jerusalén (15–20 min) en inglés natural.", "QL 5A: repaso de vocabulario práctico y preposiciones.", "Nota de voz de 2 min resolviendo un pedido de café y una compra en farmacia."],
+  ["Simulacro maestro: Clase bíblica + preguntas", "Roleplay #4: la IA actúa como maestro de Biblia, enseña un pasaje y tú participas.", "Enseñanza de 20 min (sin traducir); anota 5 ideas clave en inglés.", "QL 5A: indirect speech y conectores.", "Escribe un resumen limpio de 8 líneas de la enseñanza de hoy."],
+  ["Día de fluidez rápida: cero traductor", "20 min de charla rápida con la IA sobre temas sorpresa; si no sabes una palabra, explícala con otras.", "Video espontáneo en inglés (entrevista callejera o vlog); shadowing de frases cortas.", "QL 5A: repaso de errores frecuentes + Como nativo.", "Nota de voz de 3 min hablando sin parar sobre lo que más te emociona de Israel."],
+  ["Ensayo general de tu testimonio", "Roleplay #3 frente a un 'grupo pequeño' de 3 estudiantes virtuales que te hacen preguntas.", "Escucha un testimonio o devocional inspirador de 15 min en inglés.", "QL 5A: tiempos narrativos + pronunciación.", "Ajusta la versión final de tu testimonio (8–10 líneas) y léela con calma."],
+  ["Conversación larga de café (20 min seguidos)", "Plática natural con la IA como si estuvieran en un café de Jerusalén; pide feedback al cierre.", "Podcast conversacional de 20 min con subtítulos en inglés.", "QL 5A: repaso de tus tarjetas más difíciles en Como nativo.", "Escribe 6 expresiones naturales que ya sientes tuyas."],
+  ["Inmersión práctica: maleta, documentos y plan de vuelo", "Explícale a la IA todo tu itinerario de vuelo, documentos en mano y qué empacaste.", "Video de tips de viaje a Israel (15 min) en inglés.", "QL 5A: repaso ligero de verbos clave.", "Revisa y lee en voz alta tu hoja de datos de viaje y salud en inglés."],
+  ["Entrevista final de inmersión (Parte 1)", "Roleplay #8: Entrevista completa resumiendo un pasaje bíblico y respondiendo preguntas.", "Escucha tu pasaje favorito en audio Biblia en inglés (ESV/NIV) y haz shadowing.", "Como nativo: haz el mini quiz completo apuntando a 90%+.", "Nota de voz de 3 min resumiendo tu pasaje bíblico favorito en inglés."],
+  ["Entrevista final de inmersión (Parte 2 — Confianza)", "Sesión ligera con la IA repasando tus frases salvavidas y celebrando tu progreso.", "15 min de alabanza o enseñanza tranquila en inglés para descansar el oído.", "Repaso libre de 15 min en tu app (solo lo que te dé seguridad).", "Escribe una carta corta (8 líneas) a la Eli que llega mañana a Jerusalén."],
+  ["Víspera del viaje: lista para despegar", "Charla breve de 10 min en inglés para calentar el oído antes del vuelo.", "Escucha una enseñanza o playlist de adoración en inglés mientras terminas de empacar.", "Repasa tus 10 frases favoritas de migración y saludo en esta misma página.", "Nota final: respira hondo, dale gracias a Dios y disfruta cada conversación en Israel."]
+];
+
+// 8 Ready-to-copy AI Roleplay Scenarios
+var ROLEPLAYS = [
+  {
+    num:'01',
+    tag:'Campus · CCBC',
+    tagClass:'pink',
+    title:'Primer día en CCBC Jerusalem',
+    situation:'Acabas de llegar al campus y conoces a tu compañera de cuarto y a otras estudiantes de distintos países.',
+    phrases:[
+      ["Hi! I'm Eli, I'm from Mexico. Nice to meet you!", '¡Hola! Soy Eli, soy de México. ¡Mucho gusto!'],
+      ['Is this your first semester here too?', '¿Este también es tu primer semestre aquí?'],
+      ["I'm so excited to be in Jerusalem, still adjusting to the time zone!", '¡Estoy emocionadísima de estar en Jerusalén, todavía adaptándome al horario!'],
+      ['Would you like to grab coffee after orientation?', '¿Te gustaría ir por un café después de la orientación?']
+    ],
+    prompt:'Act as a friendly female student from the US on our first day at CCBC Jerusalem. I am Eli, from Mexico (English level A2 moving to B1). Start a warm, natural conversation in English, asking ONE short question at a time so I can practice speaking. Wait for my reply before continuing. After 8 exchanges, give me friendly corrections and 3 more natural ways to say what I said.'
+  },
+  {
+    num:'02',
+    tag:'Aeropuerto · Tel Aviv',
+    tagClass:'blue',
+    title:'Migración en el aeropuerto Ben Gurion',
+    situation:'Estás frente al oficial de migración al aterrizar en Tel Aviv. Te hace preguntas directas sobre tu visita.',
+    phrases:[
+      ["I'm here to study for one semester at Calvary Chapel Bible College Jerusalem.", 'Vengo a estudiar un semestre en CCBC Jerusalén.'],
+      ["I'm staying from February 18 until May 2.", 'Me quedo del 18 de febrero al 2 de mayo.'],
+      ['Here is my acceptance letter and return flight ticket.', 'Aquí está mi carta de aceptación y mi boleto de regreso.'],
+      ["I'm an accountant in Mexico, and this is my first time in Israel.", 'Soy contadora en México y es mi primera vez en Israel.']
+    ],
+    prompt:'Act as a polite but direct border control officer at Ben Gurion Airport in Tel Aviv. I am Eli, a Mexican student arriving to study at CCBC Jerusalem from Feb 18 to May 2. Ask realistic immigration questions ONE at a time (purpose of visit, where I will stay, who pays for my trip, return date, luggage). Keep your English clear and realistic. At the end, give me feedback on how clear and confident my answers sounded.'
+  },
+  {
+    num:'03',
+    tag:'Fe · Comunidad',
+    tagClass:'butter',
+    title:'Presentación personal y testimonio breve',
+    situation:'En tu grupo pequeño de CCBC te piden presentarte y contar en 2 minutos cómo conociste a Jesús y por qué estás ahí.',
+    phrases:[
+      ["I'd love to share a little bit about my story.", 'Me encantaría compartir un poco de mi historia.'],
+      ['God has been so faithful to me, especially through hard seasons.', 'Dios ha sido muy fiel conmigo, especialmente en temporadas difíciles.'],
+      ['I just graduated from a one-year Bible institute back home.', 'Acabo de graduarme de un instituto bíblico de un año en mi país.'],
+      ['My prayer for this semester is to grow deeper in the Word.', 'Mi oración para este semestre es profundizar más en la Palabra.']
+    ],
+    prompt:'Act as a warm small-group leader at CCBC Jerusalem. Invite me to introduce myself and share a short 2-minute testimony in English. Ask gentle follow-up questions ONE at a time. After I finish, help me polish my testimony so it sounds heartfelt, natural, and easy for me to remember (level B1, not overly complicated).'
+  },
+  {
+    num:'04',
+    tag:'Clases bíblicas',
+    tagClass:'pink',
+    title:'Preguntas y comentarios en clase',
+    situation:'Estás en clase estudiando Hechos o los Evangelios y quieres hacer una pregunta o compartir una observación.',
+    phrases:[
+      ['Excuse me, could you repeat that last part, please?', 'Disculpa, ¿podrías repetir esa última parte, por favor?'],
+      ['I have a quick question about verse 8.', 'Tengo una pregunta rápida sobre el versículo 8.'],
+      ['What stood out to me in this passage is…', 'Lo que me llamó la atención de este pasaje es…'],
+      ['Could you give us a practical example of that?', '¿Podrías darnos un ejemplo práctico de eso?']
+    ],
+    prompt:'Act as a Bible teacher at CCBC Jerusalem teaching a short lesson on Acts 1:8. Give me a 4-sentence mini-teaching, then pause and invite me to ask a question or share what stood out to me. Respond warmly and keep the classroom dialogue going for 6 turns. At the end, correct any grammar mistakes gently and give me 3 great classroom phrases.'
+  },
+  {
+    num:'05',
+    tag:'Vida diaria · Jerusalén',
+    tagClass:'blue',
+    title:'Compras, mercado y transporte',
+    situation:'Vas al mercado Mahane Yehuda o tomas el tren ligero en Jerusalén y necesitas preguntar precios, cantidades o paradas.',
+    phrases:[
+      ['How much is this per kilo? / How much is this one?', '¿Cuánto cuesta esto por kilo? / ¿Cuánto cuesta este?'],
+      ['Does this tram go to the Old City?', '¿Este tren ligero va hacia la Ciudad Vieja?'],
+      ['Could I pay by card, or is it cash only?', '¿Puedo pagar con tarjeta o es solo efectivo?'],
+      ["Thank you, I'm just looking for now.", 'Gracias, por ahora solo estoy viendo.']
+    ],
+    prompt:'Act as a lively vendor at Mahane Yehuda Market in Jerusalem (and then a local commuter at the light rail stop). Speak friendly, everyday English (A2–B1). Let me practice asking prices, buying fruit/snacks, and asking for directions, ONE exchange at a time. At the end, give me corrections and useful shopping/transit phrases.'
+  },
+  {
+    num:'06',
+    tag:'Salud · Farmacia',
+    tagClass:'butter',
+    title:'Farmacia y salud (piel sensible / digestión)',
+    situation:'Necesitas explicar en una farmacia que tienes piel muy sensible/rosácea o molestia digestiva y pedir opciones suaves.',
+    phrases:[
+      ['I have very sensitive skin and rosacea, so I need something fragrance-free.', 'Tengo piel muy sensible y rosácea, así que necesito algo sin fragancia.'],
+      ['Do you have a gentle moisturizer or soothing cream?', '¿Tiene una crema hidratante suave o calmante?'],
+      ['I have a sensitive stomach; what do you recommend for mild indigestion?', 'Tengo estómago sensible; ¿qué me recomienda para indigestión leve?'],
+      ['How often should I take or apply this?', '¿Cada cuánto debo tomar o aplicar esto?']
+    ],
+    prompt:'Act as a helpful pharmacist in Jerusalem. I am Eli, a student visiting your pharmacy to ask for gentle, fragrance-free products for very sensitive skin and mild digestive support. Ask me clarifying questions ONE at a time in clear English. At the end, review my English and give me 4 super clear health phrases to keep in my notes.'
+  },
+  {
+    num:'07',
+    tag:'Café y comida',
+    tagClass:'pink',
+    title:'Pedir comida y café en inglés natural',
+    situation:'Entras a una cafetería linda en Jerusalén con tus compañeras y pides un café y algo ligero sin sonar robótica.',
+    phrases:[
+      ['Hi! Could I get an iced latte with oat milk, please?', '¡Hola! ¿Me das un latte helado con leche de avena, por favor?'],
+      ['Is this dish spicy? I prefer something mild.', '¿Este platillo es picante? Prefiero algo suave.'],
+      ['Could we have it to go / for here, please?', '¿Nos lo puede dar para llevar / para comer aquí?'],
+      ['Could we split the check, please?', '¿Podemos dividir la cuenta, por favor?']
+    ],
+    prompt:'Act as a friendly barista at a cozy cafe in Jerusalem. Take my order for coffee and a light meal, ask follow-up questions (hot or iced, milk type, for here or to go, any allergies) ONE at a time. Keep it casual and natural. After we finish, give me 3 ways to sound even more natural when ordering.'
+  },
+  {
+    num:'08',
+    tag:'Inmersión final',
+    tagClass:'blue',
+    title:'Entrevista final: resumir un pasaje bíblico',
+    situation:'Tu prueba final antes de viajar: resumes un pasaje bíblico en tus propias palabras y sostienes una charla fluida sin español.',
+    phrases:[
+      ['In summary, the main message of this passage is…', 'En resumen, el mensaje principal de este pasaje es…'],
+      ['What I love about this chapter is how it reminds us…', 'Lo que me encanta de este capítulo es cómo nos recuerda…'],
+      ["To be honest, at first I didn't notice that detail.", 'Para ser honesta, al principio no noté ese detalle.'],
+      ['Let me put it another way…', 'Déjame decirlo de otra manera…']
+    ],
+    prompt:'Act as an encouraging English coach doing my final pre-departure fluency interview before I leave for CCBC Jerusalem. Ask me to summarize a Bible passage of my choice in English, then ask 5 conversational follow-up questions about my faith, my goals for Israel, and daily life—ONE question at a time. Do not switch to Spanish. At the end, give me a warm assessment of my strengths and 3 final tips.'
+  }
+];
+
+// Essential Vocabulary Categories
+var VOCAB = [
+  {
+    id:'airport',
+    label:'Aeropuerto y Migración',
+    items:[
+      { en:'Boarding pass / Gate', es:'Pase de abordar / Puerta de embarque', note:'Show it at security and boarding' },
+      { en:'Connecting flight / Layover', es:'Vuelo de conexión / Escala', note:'"I have a 3-hour layover"' },
+      { en:'Checked bag / Carry-on', es:'Maleta documentada / Equipaje de mano', note:'"I only have one carry-on"' },
+      { en:'Purpose of your visit', es:'Motivo de tu visita', note:'Pregunta #1 en Ben Gurion' },
+      { en:'Acceptance letter', es:'Carta de aceptación', note:'Llévala impresa y en tu celular' },
+      { en:'Return ticket', es:'Boleto de regreso', note:'"My return flight is on May 2"' },
+      { en:'Baggage claim', es:'Reclamo de equipaje', note:'Donde recoges tu maleta al llegar' },
+      { en:'Customs / Nothing to declare', es:'Aduana / Nada que declarar', note:'Al salir del aeropuerto' }
+    ]
+  },
+  {
+    id:'jerusalem',
+    label:'Vida en Jerusalén',
+    items:[
+      { en:'Light rail / Tram stop', es:'Tren ligero / Parada del tren', note:'El transporte más común en Jerusalén' },
+      { en:'How much is this?', es:'¿Cuánto cuesta esto?', note:'Básica en el mercado Mahane Yehuda' },
+      { en:'For here or to go?', es:'¿Para comer aquí o para llevar?', note:'Te la dirán en cada café' },
+      { en:'Tap water / Bottled water', es:'Agua de la llave / Agua embotellada', note:'"Could I get a bottle of water?"' },
+      { en:'Fragrance-free / Gentle', es:'Sin fragancia / Suave', note:'Clave para tu piel sensible' },
+      { en:'Mild / Not spicy', es:'Suave / No picante', note:'Útil para cuidar tu digestión' },
+      { en:'Roommate / Dorm', es:'Compañera de cuarto / Residencia', note:'Vida diaria en el campus' },
+      { en:'Could you write it down?', es:'¿Lo podrías escribir?', note:'Salvavidas para direcciones o precios' }
+    ]
+  },
+  {
+    id:'bible',
+    label:'Clases Bíblicas',
+    items:[
+      { en:'Chapter / Verse / Passage', es:'Capítulo / Versículo / Pasaje', note:'"Acts chapter 1, verse 8"' },
+      { en:'Old / New Testament', es:'Antiguo / Nuevo Testamento', note:'Pronuncia: TÉS-ta-ment' },
+      { en:'Gospel / Grace / Mercy', es:'Evangelio / Gracia / Misericordia', note:'Palabras que oirás diario' },
+      { en:'Fellowship / Worship', es:'Comunión / Adoración', note:'"Great fellowship after class"' },
+      { en:'Covenant / Fulfillment', es:'Pacto / Cumplimiento', note:'Muy usadas al estudiar en Israel' },
+      { en:'What stood out to me…', es:'Lo que me llamó la atención…', note:'Frase oro para participar en clase' },
+      { en:'Prayer request / Praise report', es:'Petición de oración / Motivo de gratitud', note:'En grupos pequeños' },
+      { en:'Takeaway / Application', es:'Enseñanza clave / Aplicación práctica', note:'"My biggest takeaway today is…"' }
+    ]
+  },
+  {
+    id:'connectors',
+    label:'Conectores para no trabarte',
+    items:[
+      { en:'Let me think for a second…', es:'Déjame pensar un segundo…', note:'Gana tiempo con naturalidad' },
+      { en:'How do you say… in English?', es:'¿Cómo se dice… en inglés?', note:'Úsala sin pena' },
+      { en:'What I mean is…', es:'Lo que quiero decir es…', note:'Para explicar con otras palabras' },
+      { en:'Actually / Honestly', es:'De hecho / Honestamente', note:'Suenan muy naturales' },
+      { en:'By the way…', es:'Por cierto…', note:'Para cambiar de tema suave' },
+      { en:'That makes sense!', es:'¡Tiene sentido! / ¡Ya entendí!', note:'Excelente para responder en clase' },
+      { en:'Could you say that a bit slower?', es:'¿Podrías decirlo un poco más lento?', note:'Educada y directa' },
+      { en:"I'm still getting used to…", es:'Todavía me estoy acostumbrando a…', note:'Perfecta para tus primeras semanas' }
+    ]
+  }
+];
+
+// Countdown & Progress
+function updateCountdown(){
+  var now = new Date();
+  var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var targetMid = new Date(TARGET_Y, TARGET_M, TARGET_D);
+  var diff = Math.round((targetMid - todayMid) / 86400000);
+  var el = document.getElementById('daysLeft');
+  var note = document.getElementById('countdownNote');
+  if(diff > 1){
+    el.textContent = diff + ' días';
+    note.textContent = 'para iniciar el 18 de feb';
+  }else if(diff === 1){
+    el.textContent = '1 día';
+    note.textContent = '¡Mañana inicia CCBC Jerusalem!';
+  }else if(diff === 0){
+    el.textContent = '¡Hoy!';
+    note.textContent = 'Bienvenida a CCBC Jerusalem';
+  }else{
+    el.textContent = 'En curso';
+    note.textContent = 'Semestre Primavera 2027';
+  }
+}
+
+function getDayCount(dayNum){
+  var c = state.checks[String(dayNum)];
+  if(!Array.isArray(c)) return 0;
+  var n = 0;
+  for(var i=0;i<4;i++) if(c[i]) n++;
+  return n;
+}
+
+function updateProgressUI(){
+  var totalBlocks = 0;
+  var fullDays = 0;
+  for(var d=1; d<=54; d++){
+    var n = getDayCount(d);
+    totalBlocks += n;
+    if(n === 4) fullDays++;
+  }
+  var pct = Math.round((totalBlocks / 216) * 100);
+  document.getElementById('pctDone').textContent = pct + '%';
+  document.getElementById('daysDoneSub').textContent = fullDays + ' de 54 días completos';
+  document.getElementById('blocksDoneLabel').textContent = totalBlocks + ' / 216 bloques';
+  document.getElementById('pbarFill').style.width = pct + '%';
+}
+
+// Active week state
+var todayNum = getTodayDayNum();
+var clampedToday = Math.max(1, Math.min(54, todayNum));
+function weekOfDay(d){
+  for(var i=0;i<WEEKS.length;i++){
+    if(d >= WEEKS[i].start && d <= WEEKS[i].end) return WEEKS[i].id;
+  }
+  return 1;
+}
+var activeWeek = weekOfDay(clampedToday);
+
+function renderWeekBar(){
+  var bar = document.getElementById('weekBar');
+  bar.innerHTML = '';
+
+  var btnToday = document.createElement('button');
+  btnToday.type = 'button';
+  btnToday.className = 'wk-btn today-btn';
+  btnToday.textContent = 'Hoy (Día ' + clampedToday + ')';
+  btnToday.onclick = jumpToToday;
+  bar.appendChild(btnToday);
+
+  WEEKS.forEach(function(w){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wk-btn' + (w.id === activeWeek ? ' on' : '');
+    b.textContent = w.label;
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected', w.id === activeWeek ? 'true' : 'false');
+    b.onclick = function(){
+      activeWeek = w.id;
+      renderWeekBar();
+      renderDays();
+    };
+    bar.appendChild(b);
+  });
+}
+
+function renderWeekSummary(){
+  var w = WEEKS[activeWeek - 1];
+  var done = 0, total = (w.end - w.start + 1) * 4;
+  for(var d=w.start; d<=w.end; d++) done += getDayCount(d);
+  var sum = document.getElementById('weekSummary');
+  sum.innerHTML =
+    '<div><b>Semana ' + w.id + ' · ' + w.range + '</b><span>' + w.phase + '</span></div>' +
+    '<div class="week-pill-prog">' + done + ' / ' + total + ' bloques</div>';
+}
+
+var BLOCK_META = [
+  { label:'IA · 30 min', cls:'tag-ia' },
+  { label:'Listening · 30 min', cls:'tag-ls' },
+  { label:'QL + App · 30 min', cls:'tag-ql' },
+  { label:'Producción · 30 min', cls:'tag-pr' }
+];
+
+function renderDays(){
+  renderWeekSummary();
+  var w = WEEKS[activeWeek - 1];
+  var list = document.getElementById('daysList');
+  list.innerHTML = '';
+
+  for(var d=w.start; d<=w.end; d++){
+    (function(dayNum){
+      var item = PLAN[dayNum - 1];
+      var dt = dateForDay(dayNum);
+      var checks = Array.isArray(state.checks[String(dayNum)]) ? state.checks[String(dayNum)] : [false,false,false,false];
+      var doneCount = getDayCount(dayNum);
+      var isToday = (dayNum === clampedToday && todayNum >= 1 && todayNum <= 54) || (dayNum === 1 && todayNum < 1);
+
+      var card = document.createElement('article');
+      card.className = 'day-card' + (isToday ? ' is-today' : '') + (doneCount === 4 ? ' is-done' : '');
+      card.id = 'day-' + dayNum;
+
+      var top = document.createElement('div');
+      top.className = 'day-top';
+      top.innerHTML =
+        '<div class="day-meta">' +
+          '<span class="day-num">Día ' + dayNum + '</span>' +
+          '<span class="day-date">' + fmtDate(dt) + '</span>' +
+          (isToday ? '<span class="day-today-tag">Hoy</span>' : '') +
+        '</div>' +
+        '<span class="day-count" id="cnt-' + dayNum + '">' + doneCount + '/4</span>';
+      card.appendChild(top);
+
+      var h3 = document.createElement('h3');
+      h3.className = 'day-focus';
+      h3.textContent = item[0];
+      card.appendChild(h3);
+
+      var tasksWrap = document.createElement('div');
+      tasksWrap.className = 'tasks-4';
+
+      for(var i=0; i<4; i++){
+        (function(idx){
+          var row = document.createElement('div');
+          row.className = 'task-row' + (checks[idx] ? ' checked' : '');
+          row.setAttribute('role','checkbox');
+          row.setAttribute('aria-checked', checks[idx] ? 'true' : 'false');
+          row.tabIndex = 0;
+
+          row.innerHTML =
+            '<span class="task-chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+            '<span class="task-body">' +
+              '<span class="task-tag ' + BLOCK_META[idx].cls + '">' + BLOCK_META[idx].label + '</span>' +
+              '<span class="task-txt">' + item[idx + 1] + '</span>' +
+            '</span>';
+
+          function toggle(){
+            var arr = Array.isArray(state.checks[String(dayNum)]) ? state.checks[String(dayNum)].slice(0,4) : [false,false,false,false];
+            while(arr.length < 4) arr.push(false);
+            arr[idx] = !arr[idx];
+            state.checks[String(dayNum)] = arr;
+            saveState();
+
+            row.classList.toggle('checked', arr[idx]);
+            row.setAttribute('aria-checked', arr[idx] ? 'true' : 'false');
+            var c = getDayCount(dayNum);
+            var cntEl = document.getElementById('cnt-' + dayNum);
+            if(cntEl) cntEl.textContent = c + '/4';
+            card.classList.toggle('is-done', c === 4);
+            updateProgressUI();
+            renderWeekSummary();
+          }
+          row.onclick = toggle;
+          row.onkeydown = function(e){
+            if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+          };
+          tasksWrap.appendChild(row);
+        })(i);
+      }
+      card.appendChild(tasksWrap);
+
+      // Expandable notes per day
+      var existingNote = state.notes[String(dayNum)] || '';
+      var det = document.createElement('details');
+      det.className = 'notes-details';
+      if(existingNote.trim()) det.open = true;
+
+      var sumEl = document.createElement('summary');
+      var savedBadge = document.createElement('span');
+      savedBadge.className = 'notes-saved';
+      savedBadge.textContent = existingNote.trim() ? 'Con notas' : 'Agregar';
+      sumEl.innerHTML = '<span>Mis notas / 5 palabras nuevas de hoy</span>';
+      sumEl.appendChild(savedBadge);
+      det.appendChild(sumEl);
+
+      var ta = document.createElement('textarea');
+      ta.className = 'notes-area';
+      ta.placeholder = 'Escribe aquí tus 5 palabras nuevas, una frase natural que aprendiste o cómo te fue hoy…';
+      ta.value = existingNote;
+      var timer = null;
+      ta.addEventListener('input', function(){
+        clearTimeout(timer);
+        savedBadge.textContent = 'Guardando…';
+        timer = setTimeout(function(){
+          state.notes[String(dayNum)] = ta.value;
+          saveState();
+          savedBadge.textContent = ta.value.trim() ? 'Guardado' : 'Agregar';
+        }, 250);
+      });
+      det.appendChild(ta);
+      card.appendChild(det);
+
+      list.appendChild(card);
+    })(d);
+  }
+}
+
+function jumpToToday(){
+  activeWeek = weekOfDay(clampedToday);
+  renderWeekBar();
+  renderDays();
+  setTimeout(function(){
+    var target = document.getElementById('day-' + clampedToday);
+    if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 40);
+}
+
+// Render 8 Roleplays
+function copyText(text, btn){
+  function markDone(){
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-check"/></svg><span>Copiado para pegar en IA</span>';
+    setTimeout(function(){
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-copy"/></svg><span>Copiar prompt para IA</span>';
+    }, 2200);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(markDone).catch(fallback);
+  }else{
+    fallback();
+  }
+  function fallback(){
+    var t = document.createElement('textarea');
+    t.value = text;
+    t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t);
+    t.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(t);
+    markDone();
+  }
+}
+
+function renderRoleplays(){
+  var grid = document.getElementById('roleplaysGrid');
+  grid.innerHTML = '';
+  ROLEPLAYS.forEach(function(rp){
+    var card = document.createElement('article');
+    card.className = 'rp-card';
+
+    var phrasesHtml = rp.phrases.map(function(p){
+      return '<div class="rp-phrase"><b>' + p[0] + '</b><span>' + p[1] + '</span></div>';
+    }).join('');
+
+    card.innerHTML =
+      '<div class="rp-head">' +
+        '<span class="badge ' + rp.tagClass + '">' + rp.tag + '</span>' +
+        '<span class="rp-num">#' + rp.num + '</span>' +
+      '</div>' +
+      '<h3>' + rp.title + '</h3>' +
+      '<p class="rp-sit">' + rp.situation + '</p>' +
+      '<div class="rp-phrases">' + phrasesHtml + '</div>';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-copy"/></svg><span>Copiar prompt para IA</span>';
+    btn.onclick = function(){ copyText(rp.prompt, btn); };
+    card.appendChild(btn);
+
+    grid.appendChild(card);
+  });
+}
+
+// Render Essential Vocabulary
+var activeVocab = VOCAB[0].id;
+var quizMode = false;
+
+function renderVocab(){
+  var tabs = document.getElementById('vocabTabs');
+  tabs.innerHTML = '';
+  VOCAB.forEach(function(cat){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vtab' + (cat.id === activeVocab ? ' on' : '');
+    b.textContent = cat.label;
+    b.onclick = function(){
+      activeVocab = cat.id;
+      renderVocab();
+    };
+    tabs.appendChild(b);
+  });
+
+  var grid = document.getElementById('vocabGrid');
+  grid.className = 'vocab-grid' + (quizMode ? ' quiz-mode' : '');
+  grid.innerHTML = '';
+  var current = VOCAB.find(function(c){ return c.id === activeVocab; }) || VOCAB[0];
+  current.items.forEach(function(it){
+    var c = document.createElement('div');
+    c.className = 'vcard';
+    c.innerHTML =
+      '<div class="vcard-en">' + it.en + '</div>' +
+      '<div class="vcard-es">' + it.es + '</div>' +
+      '<div class="vcard-note">' + it.note + '</div>';
+    c.onclick = function(){
+      if(quizMode) c.classList.toggle('revealed');
+    };
+    grid.appendChild(c);
+  });
+}
+
+document.getElementById('quizToggle').onclick = function(){
+  quizMode = !quizMode;
+  this.classList.toggle('on', quizMode);
+  this.querySelector('span').textContent = quizMode ? 'Mostrar todo' : 'Modo repaso';
+  renderVocab();
+};
+
+document.getElementById('heroTodayBtn').onclick = jumpToToday;
+
+// Init
+updateCountdown();
+updateProgressUI();
+renderWeekBar();
+renderDays();
+renderRoleplays();
+renderVocab();
+})();
+</script>
+</body>
+</html>
