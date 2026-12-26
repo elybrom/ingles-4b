@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plan Israel · 54 días de inglés · Eli</title>
-<meta name="theme-color" content="#FDF8F3">
+<title>Rumbo a Jerusalén · 54 días · Eli</title>
+<meta name="theme-color" content="#FAF5EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -16,905 +16,932 @@
 @font-face{font-family:'Caveat';src:url(app/fonts/caveat.woff2) format('woff2');font-weight:400 700;font-display:swap}
 
 :root{
-  --cream:#FDF8F3;
+  --linen:#FAF5EE;
   --paper:#FFFDF9;
+  --sand:#F3EADF;
   --coffee:#5E3823;
-  --coffee-deep:#3B2316;
-  --coffee-soft:#856351;
+  --espresso:#3D2314;
+  --mocha:#856654;
   --blush:#F8D4D6;
-  --blush-soft:#FDEEEF;
-  --blush-deep:#A64B5D;
+  --blush-wash:#FDF0F1;
+  --rose:#B25A68;
   --blue:#BFD5F4;
-  --blue-soft:#EEF5FD;
-  --blue-deep:#35598A;
+  --blue-wash:#EFF5FD;
+  --blue-ink:#3B5D8C;
   --butter:#FDF1C2;
-  --butter-soft:#FEF9E4;
-  --butter-deep:#82621A;
-  --line:#ECE0D6;
-  --shadow:0 2px 6px rgba(94,56,35,.05), 0 14px 32px -16px rgba(94,56,35,.22);
-  --shadow-sm:0 2px 10px -4px rgba(94,56,35,.14);
-  --radius:22px;
-  --radius-sm:14px;
+  --butter-wash:#FEF9E6;
+  --sage:#DCE5D8;
+  --hairline:rgba(94,56,35,.11);
+  --shadow-paper:0 10px 28px -16px rgba(61,35,20,.26), 0 2px 6px rgba(61,35,20,.05);
+  --shadow-polaroid:0 14px 30px -14px rgba(61,35,20,.30), 0 2px 8px rgba(61,35,20,.06);
   --serif:'Fraunces',Georgia,serif;
   --sans:'DM Sans',system-ui,-apple-system,sans-serif;
   --script:'Caveat',cursive;
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;background:var(--cream)}
+html{scroll-behavior:smooth;background:var(--linen);overflow-x:hidden}
 body{
   margin:0;
   font-family:var(--sans);
-  color:var(--coffee-deep);
-  background-color:var(--cream);
+  color:var(--espresso);
+  background-color:var(--linen);
   background-image:
-    radial-gradient(640px 420px at 105% 0%, rgba(248,212,214,.48), transparent 62%),
-    radial-gradient(560px 380px at -10% 24%, rgba(191,213,244,.38), transparent 62%),
-    radial-gradient(520px 380px at 95% 65%, rgba(253,241,194,.45), transparent 60%);
-  background-attachment:fixed;
-  line-height:1.5;
+    radial-gradient(520px 420px at 96% 3%, rgba(248,212,214,.42), transparent 65%),
+    radial-gradient(480px 380px at 4% 28%, rgba(191,213,244,.34), transparent 65%),
+    radial-gradient(520px 400px at 92% 62%, rgba(253,241,194,.48), transparent 64%),
+    radial-gradient(440px 360px at 10% 88%, rgba(248,212,214,.32), transparent 65%);
+  line-height:1.48;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+/* Subtle organic linen paper grain */
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  opacity:.038;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img{display:block;max-width:100%}
-button,input,textarea{font-family:inherit}
 a{color:inherit;text-decoration:none}
+button,textarea{font-family:inherit}
 
-.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.ic-sm{width:15px;height:15px}
-.ic-lg{width:22px;height:22px}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 
-/* Sticky top bar */
+/* Whisper-light scrapbook header */
 .topbar{
-  position:sticky;top:0;z-index:40;
-  background:rgba(253,248,243,.92);
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,245,238,.86);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-  padding:10px 14px;
-  padding-top:max(10px, env(safe-area-inset-top));
+  border-bottom:1px solid rgba(94,56,35,.07);
+  padding:9px 14px;
+  padding-top:max(9px, env(safe-area-inset-top));
 }
 .topbar-in{
-  max-width:760px;margin:0 auto;
+  max-width:680px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.nav-back{
+.back-pill{
   flex:0 0 auto;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:5px;
-  padding:6px 10px;border-radius:999px;
-  background:var(--paper);border:1px solid var(--line);
-  font-size:13px;font-weight:600;color:var(--coffee);
-  box-shadow:var(--shadow-sm);
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 11px;border-radius:999px;
+  background:var(--paper);
+  box-shadow:0 2px 8px -4px rgba(61,35,20,.18);
+  font-size:12.5px;font-weight:700;color:var(--coffee);
 }
-.nav-back:active{transform:scale(.97)}
-.nav-links{
-  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+.mini-nav{
+  display:flex;align-items:center;gap:10px;
+  font-size:12.5px;font-weight:600;color:var(--mocha);
 }
-.nav-links::-webkit-scrollbar{display:none}
-.nav-pill{
-  flex:0 0 auto;white-space:nowrap;
-  padding:6px 9px;border-radius:999px;
-  font-size:12px;font-weight:600;color:var(--coffee-soft);
-  background:transparent;border:1px solid transparent;
-  transition:background .15s,color .15s;
-}
-.nav-pill:hover,.nav-pill:focus-visible{background:var(--blush-soft);color:var(--coffee)}
-.nav-pill.accent{background:var(--blush);color:var(--coffee-deep);border-color:rgba(94,56,35,.1)}
+.mini-nav a{white-space:nowrap;padding:3px 2px;transition:color .15s}
+.mini-nav a:hover{color:var(--espresso)}
+.mini-nav a.rose{color:var(--rose);font-weight:700}
 
-/* Main container */
+/* Main editorial wrapper */
 .wrap{
-  max-width:760px;
+  position:relative;z-index:1;
+  max-width:680px;
   margin:0 auto;
-  padding:16px 14px 68px;
+  padding:14px 14px 72px;
 }
 
-/* Section headers */
-.sec{margin-top:30px;scroll-margin-top:68px}
-.sec-head{margin-bottom:14px}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--coffee-soft);
+/* Washi tape helper */
+.tape{
+  position:absolute;
+  height:18px;width:64px;
+  border-radius:2px;
+  background:rgba(248,212,214,.74);
+  box-shadow:0 1px 3px rgba(61,35,20,.08);
+  pointer-events:none;z-index:4;
+}
+.tape.blue{background:rgba(191,213,244,.78)}
+.tape.butter{background:rgba(253,241,194,.86)}
+.tape.sand{background:rgba(235,221,206,.82)}
+
+/* Botanical divider */
+.divider{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:30px 0 22px;
+  color:rgba(94,56,35,.38);
+}
+.divider::before,.divider::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(94,56,35,.18), transparent);
+}
+
+/* Section editorial headings */
+.sec{scroll-margin-top:64px}
+.sec-head{text-align:center;margin-bottom:16px;padding:0 6px}
+.sec-kicker{
+  font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--mocha);display:block;margin-bottom:4px;
 }
 .sec-title{
-  margin:4px 0 4px;
+  margin:0;
   font-family:var(--serif);
-  font-size:clamp(23px,6.2vw,30px);
-  font-weight:600;line-height:1.12;letter-spacing:-.02em;
-  color:var(--coffee-deep);
+  font-size:clamp(25px,6.8vw,32px);
+  font-weight:500;line-height:1.1;letter-spacing:-.02em;
+  color:var(--espresso);
 }
-.sec-title i{font-style:italic;color:var(--blush-deep);font-weight:500}
-.sec-sub{margin:0;font-size:14px;color:var(--coffee-soft)}
-.note-script{
+.sec-title em{font-style:italic;color:var(--rose);font-weight:400}
+.sec-script{
+  display:block;margin-top:3px;
   font-family:var(--script);
-  font-size:20px;line-height:1.15;color:var(--coffee);
+  font-size:21px;line-height:1.15;color:var(--coffee);
 }
 
-/* Hero Card */
-.hero{
+/* ==================== 1. PINTEREST COLLAGE HERO ==================== */
+.hero-mast{
+  text-align:center;
+  padding:4px 4px 12px;
+}
+.hero-kicker{
+  font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mocha);
+}
+.hero-mast h1{
+  margin:5px 0 4px;
+  font-family:var(--serif);
+  font-size:clamp(31px,8.5vw,42px);
+  font-weight:500;line-height:1.02;letter-spacing:-.025em;
+  color:var(--espresso);
+}
+.hero-mast h1 em{
+  font-style:italic;color:var(--rose);font-weight:400;
+}
+.hero-mast .sub-hand{
+  font-family:var(--script);
+  font-size:23px;color:var(--coffee);line-height:1.1;
+}
+
+/* Overlapping Polaroid Moodboard Stage */
+.collage-stage{
+  position:relative;
+  height:278px;
+  margin:10px 0 18px;
+}
+.pol{
+  position:absolute;
   background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:28px;
-  padding:16px;
-  box-shadow:var(--shadow);
-  position:relative;
-  overflow:hidden;
+  padding:7px 7px 26px;
+  border-radius:4px;
+  box-shadow:var(--shadow-polaroid);
 }
-.hero-top{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-bottom:12px;
+.pol img{
+  width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px;
+  background:var(--sand);
 }
-.badge{
-  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-  padding:5px 10px;border-radius:999px;
-  font-size:11px;font-weight:700;letter-spacing:.01em;
-  background:var(--butter);color:var(--coffee-deep);
-  border:1px solid rgba(94,56,35,.12);
+.pol-cap{
+  position:absolute;left:8px;right:8px;bottom:4px;
+  font-family:var(--script);font-size:17px;line-height:1;
+  color:var(--coffee);text-align:center;
 }
-.badge.pink{background:var(--blush);color:var(--coffee-deep)}
-.badge.blue{background:var(--blue);color:var(--coffee-deep)}
-.badge.cream{background:var(--cream);color:var(--coffee)}
-
-/* Polaroid frame */
-.polaroid{
-  position:relative;
-  background:#FFFDF9;
-  padding:8px 8px 12px;
-  border-radius:20px;
-  border:1px solid var(--line);
-  box-shadow:0 8px 24px -12px rgba(94,56,35,.26);
-  margin-bottom:16px;
-}
-.polaroid::before{
-  content:"";
-  position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-2deg);
-  width:74px;height:18px;border-radius:4px;
-  background:rgba(248,212,214,.78);
-  border:1px solid rgba(94,56,35,.08);
+.pol-left{
+  width:51%;left:2%;top:8px;
+  transform:rotate(-2.4deg);
   z-index:2;
 }
-.polaroid.tape-blue::before{background:rgba(191,213,244,.82);transform:translateX(-50%) rotate(1.5deg)}
-.polaroid.tape-yellow::before{background:rgba(253,241,194,.88);transform:translateX(-50%) rotate(-1.5deg)}
-.polaroid-img{
-  width:100%;
-  height:auto;
-  aspect-ratio:4/3;
-  object-fit:cover;
-  border-radius:13px;
-  background:var(--cream);
+.pol-right{
+  width:49%;right:2%;top:22px;
+  transform:rotate(2.2deg);
+  z-index:3;
 }
-.polaroid-cap{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-top:8px;padding:0 4px;
+.sticky-hero{
+  position:absolute;
+  left:4%;bottom:2px;z-index:5;
+  background:var(--butter);
+  padding:9px 13px 10px;
+  border-radius:3px 3px 12px 3px;
+  transform:rotate(-3.2deg);
+  box-shadow:0 8px 18px -10px rgba(61,35,20,.32);
+  max-width:154px;
 }
-.polaroid-cap .note-script{font-size:19px;color:var(--coffee)}
-.polaroid-cap small{font-size:11.5px;color:var(--coffee-soft);font-weight:600}
+.sticky-hero::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(2deg);
+  width:42px;height:14px;background:rgba(248,212,214,.8);border-radius:2px;
+}
+.sticky-hero b{
+  display:block;font-family:var(--script);font-size:20px;line-height:1.05;color:var(--espresso);
+}
+.sticky-hero span{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--coffee);margin-top:2px;
+}
 
-.hero h1{
-  margin:0 0 8px;
-  font-family:var(--serif);
-  font-size:clamp(26px,7.2vw,36px);
-  font-weight:600;line-height:1.08;letter-spacing:-.025em;
-  color:var(--coffee-deep);
+/* Vintage Boarding Pass / Flight Ticket Countdown */
+.ticket{
+  position:relative;
+  background:var(--paper);
+  border-radius:18px;
+  box-shadow:var(--shadow-paper);
+  overflow:hidden;
+  margin-bottom:14px;
 }
-.hero h1 em{font-style:italic;color:var(--blush-deep);font-weight:500}
-.hero-lead{margin:0 0 16px;font-size:14.5px;color:var(--coffee-soft)}
+.ticket-top{
+  padding:14px 16px 12px;
+  background:linear-gradient(135deg, var(--blush-wash), var(--paper) 65%);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.route-code{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:22px;font-weight:600;color:var(--espresso);letter-spacing:.02em;
+}
+.route-sub{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha)}
+.ticket-count{text-align:right}
+.ticket-days{
+  font-family:var(--serif);font-size:29px;font-weight:600;line-height:1;color:var(--rose);
+}
+.ticket-days-sub{font-size:11px;font-weight:600;color:var(--mocha);margin-top:2px}
 
-/* Countdown & progress grid */
-.stats-grid{
+.ticket-tear{
+  position:relative;
+  height:18px;
+  display:flex;align-items:center;
+}
+.ticket-tear::before,.ticket-tear::after{
+  content:"";position:absolute;top:50%;transform:translateY(-50%);
+  width:18px;height:18px;border-radius:50%;background:var(--linen);
+}
+.ticket-tear::before{left:-9px}
+.ticket-tear::after{right:-9px}
+.ticket-tear span{
+  width:100%;margin:0 14px;border-top:1.5px dashed rgba(94,56,35,.18);
+}
+
+.ticket-bot{
+  padding:8px 16px 15px;
+}
+.prog-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  margin-bottom:6px;
+}
+.prog-row b{font-family:var(--serif);font-size:15px;color:var(--espresso)}
+.prog-row span{font-size:12px;font-weight:600;color:var(--mocha)}
+.ribbon-track{
+  width:100%;height:8px;border-radius:999px;
+  background:var(--sand);overflow:hidden;margin-bottom:13px;
+}
+.ribbon-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg, var(--blush), var(--rose), var(--blue-ink));
+  transition:width .35s ease;
+}
+.hero-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pill-btn{
+  flex:1 1 auto;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 14px;border-radius:999px;border:0;
+  font-size:13px;font-weight:700;cursor:pointer;
+  transition:transform .12s;
+}
+.pill-btn:active{transform:scale(.97)}
+.pill-btn.coffee{background:var(--coffee);color:var(--paper)}
+.pill-btn.blush{background:var(--blush);color:var(--espresso)}
+
+/* ==================== 2. STAGGERED 2-COLUMN PINTEREST PINBOARD (4 PHASES) ==================== */
+.masonry-4{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:14px;
+  gap:11px;
+  align-items:start;
 }
-.stat-box{
-  border-radius:18px;
-  padding:12px 13px;
-  border:1px solid var(--line);
-}
-.stat-box.count{background:linear-gradient(145deg, var(--blush-soft), var(--paper))}
-.stat-box.prog{background:linear-gradient(145deg, var(--blue-soft), var(--paper))}
-.stat-label{font-size:11.5px;font-weight:700;color:var(--coffee-soft);text-transform:uppercase;letter-spacing:.05em}
-.stat-val{
-  margin-top:3px;
-  font-family:var(--serif);
-  font-size:28px;font-weight:700;line-height:1.05;color:var(--coffee-deep);
-}
-.stat-sub{margin-top:3px;font-size:12px;color:var(--coffee-soft)}
-
-.pbar-wrap{
-  background:var(--cream);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:11px 13px;
-  margin-bottom:14px;
-}
-.pbar-top{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-size:12.5px;font-weight:700;color:var(--coffee);
-  margin-bottom:7px;
-}
-.pbar-track{
-  width:100%;height:10px;border-radius:999px;
-  background:#EFE4DA;overflow:hidden;
-}
-.pbar-fill{
-  height:100%;width:0%;border-radius:999px;
-  background:linear-gradient(90deg, var(--blush-deep), #D78B97, var(--blue-deep));
-  transition:width .35s cubic-bezier(.2,.8,.2,1);
-}
-
-.hero-actions{
-  display:flex;flex-wrap:wrap;gap:8px;
-}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:10px 15px;border-radius:999px;border:1px solid transparent;
-  font-size:13.5px;font-weight:700;cursor:pointer;
-  transition:transform .12s, background .15s, box-shadow .15s;
-}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--coffee);color:#FFFDF9;box-shadow:0 8px 18px -10px rgba(94,56,35,.65)}
-.btn-soft{background:var(--butter);color:var(--coffee-deep);border-color:rgba(94,56,35,.12)}
-.btn-outline{background:var(--paper);color:var(--coffee);border-color:var(--line)}
-
-/* 4-Phase Illustrated Roadmap */
-.phases-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:16px;
-}
-@media(min-width:640px){
-  .phases-grid{grid-template-columns:1fr 1fr}
-}
-.phase-card{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:24px;
-  padding:13px;
-  box-shadow:var(--shadow);
-  display:flex;flex-direction:column;gap:10px;
-}
-.phase-img-wrap{
+.pin{
   position:relative;
+  background:var(--paper);
   border-radius:16px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  aspect-ratio:4/3;
-  background:var(--cream);
+  padding:8px 8px 12px;
+  box-shadow:var(--shadow-paper);
 }
-.phase-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.phase-pill{
-  position:absolute;top:10px;left:10px;
-  padding:5px 10px;border-radius:999px;
-  font-size:11.5px;font-weight:700;
-  color:var(--coffee-deep);
-  background:rgba(255,253,249,.93);
-  border:1px solid rgba(94,56,35,.12);
+.pin.stagger{margin-top:18px}
+.pin-photo{
+  position:relative;
+  border-radius:11px;
+  overflow:hidden;
+  margin-bottom:9px;
+  background:var(--sand);
+}
+.pin-photo img{
+  width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;
+}
+.pin-tag{
+  position:absolute;bottom:7px;left:7px;
+  padding:3px 9px;border-radius:999px;
+  background:rgba(255,253,249,.92);
+  font-size:10.5px;font-weight:700;color:var(--espresso);
   backdrop-filter:blur(6px);
 }
-.phase-dates{font-size:12px;font-weight:700;color:var(--coffee-soft);letter-spacing:.02em}
-.phase-card h3{
-  margin:2px 0 4px;
-  font-family:var(--serif);
-  font-size:19px;font-weight:600;line-height:1.18;color:var(--coffee-deep);
+.pin-body{padding:0 3px}
+.pin-dates{
+  font-family:var(--script);font-size:17px;color:var(--rose);line-height:1.05;
 }
-.phase-goal{margin:0;font-size:13.5px;color:var(--coffee-soft)}
-.phase-list{
-  margin:4px 0 0;padding:0;list-style:none;
-  display:flex;flex-direction:column;gap:6px;
+.pin h3{
+  margin:2px 0 6px;
+  font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.18;color:var(--espresso);
 }
-.phase-list li{
-  display:flex;align-items:flex-start;gap:8px;
-  font-size:13px;color:var(--coffee-deep);
-  background:var(--cream);
-  padding:7px 10px;border-radius:11px;
+.pin-notes{
+  margin:0;padding:0;list-style:none;
+  display:flex;flex-direction:column;gap:4px;
+  font-size:11.8px;line-height:1.35;color:var(--mocha);
 }
-.phase-dot{
-  width:7px;height:7px;border-radius:50%;margin-top:6px;flex:0 0 auto;
+.pin-notes li{
+  padding-left:10px;position:relative;
 }
-.dot-pink{background:var(--blush-deep)}
-.dot-blue{background:var(--blue-deep)}
-.dot-butter{background:var(--butter-deep)}
-.dot-coffee{background:var(--coffee)}
-
-/* Daily Routine 4 blocks */
-.routine-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:10px;
-}
-@media(min-width:540px){
-  .routine-grid{grid-template-columns:1fr 1fr}
-}
-.block-card{
-  border-radius:20px;
-  padding:14px;
-  border:1px solid var(--line);
-  background:var(--paper);
-  box-shadow:var(--shadow-sm);
-  display:flex;gap:12px;align-items:flex-start;
-}
-.block-card.b1{background:linear-gradient(155deg, var(--blush-soft), var(--paper))}
-.block-card.b2{background:linear-gradient(155deg, var(--blue-soft), var(--paper))}
-.block-card.b3{background:linear-gradient(155deg, var(--butter-soft), var(--paper))}
-.block-card.b4{background:linear-gradient(155deg, #F6EDE5, var(--paper))}
-.block-ico{
-  width:40px;height:40px;border-radius:13px;flex:0 0 auto;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--paper);border:1px solid rgba(94,56,35,.12);
-  color:var(--coffee);
-}
-.block-time{
-  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
-  color:var(--coffee-soft);margin-bottom:2px;
-}
-.block-card h3{margin:0 0 4px;font-family:var(--serif);font-size:16.5px;color:var(--coffee-deep)}
-.block-card p{margin:0;font-size:13px;color:var(--coffee-soft)}
-.block-card a.inline-link{
-  color:var(--blush-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;
+.pin-notes li::before{
+  content:"";position:absolute;left:0;top:6px;
+  width:4px;height:4px;border-radius:50%;background:var(--coffee);opacity:.55;
 }
 
-/* 54-Day Interactive Tracker */
-.week-bar{
-  display:flex;align-items:center;gap:7px;
-  overflow-x:auto;padding:4px 0 10px;
+/* ==================== 3. HANDWRITTEN DAILY AGENDA (2-HOUR ROUTINE) ==================== */
+.journal-page{
+  position:relative;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(94,56,35,.065) 27px,
+    rgba(94,56,35,.065) 28px
+  );
+  border-radius:18px;
+  padding:18px 16px 18px 50px;
+  box-shadow:var(--shadow-paper);
+}
+.journal-page::before{
+  content:"";
+  position:absolute;top:0;bottom:0;left:38px;width:1px;
+  background:rgba(178,90,104,.28);
+}
+.journal-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  margin-bottom:12px;
+}
+.journal-head b{font-family:var(--serif);font-size:17px;color:var(--espresso)}
+.journal-head span{font-family:var(--script);font-size:20px;color:var(--rose)}
+
+.agenda-item{
+  position:relative;
+  padding:8px 0 11px;
+}
+.agenda-item + .agenda-item{
+  border-top:1px dashed rgba(94,56,35,.12);
+}
+.agenda-time{
+  position:absolute;left:-44px;top:9px;width:36px;text-align:right;
+  font-family:var(--script);font-size:17px;font-weight:700;color:var(--coffee);
+}
+.hl{
+  display:inline;
+  padding:1px 6px;border-radius:6px;
+  font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--espresso);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.hl-pink{background:var(--blush)}
+.hl-blue{background:var(--blue)}
+.hl-butter{background:var(--butter)}
+.hl-sand{background:#EFE1D4}
+.agenda-item p{
+  margin:5px 0 0;font-size:13px;line-height:1.42;color:var(--mocha);
+}
+.agenda-item a{color:var(--rose);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* ==================== 4. TACTILE PASTEL PLANNER (54 DAYS) ==================== */
+.wk-strip{
+  display:flex;gap:7px;overflow-x:auto;padding:4px 2px 12px;
   scrollbar-width:none;
 }
-.week-bar::-webkit-scrollbar{display:none}
-.wk-btn{
-  flex:0 0 auto;
-  padding:8px 13px;border-radius:999px;
-  border:1px solid var(--line);
+.wk-strip::-webkit-scrollbar{display:none}
+.wk-pill{
+  flex:0 0 auto;white-space:nowrap;
+  padding:7px 13px;border-radius:999px;border:0;
   background:var(--paper);
-  font-size:13px;font-weight:700;color:var(--coffee-soft);
-  cursor:pointer;white-space:nowrap;
+  box-shadow:0 2px 8px -4px rgba(61,35,20,.18);
+  font-size:12.5px;font-weight:700;color:var(--mocha);cursor:pointer;
   transition:all .15s;
 }
-.wk-btn.on{
-  background:var(--coffee);color:#FFFDF9;border-color:var(--coffee);
-  box-shadow:0 6px 14px -8px rgba(94,56,35,.7);
-}
-.wk-btn.today-btn{
-  background:var(--blush);color:var(--coffee-deep);border-color:rgba(94,56,35,.14);
-}
-.week-summary{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:12px 14px;
-  margin-bottom:12px;
+.wk-pill.on{background:var(--coffee);color:var(--paper)}
+.wk-pill.hoy{background:var(--blush);color:var(--espresso)}
+
+.wk-banner{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  flex-wrap:wrap;
+  padding:10px 14px;border-radius:14px;
+  background:var(--butter-wash);
+  margin-bottom:14px;
 }
-.week-summary b{font-family:var(--serif);font-size:16px;color:var(--coffee-deep);display:block}
-.week-summary span{font-size:12.5px;color:var(--coffee-soft)}
-.week-pill-prog{
-  padding:5px 11px;border-radius:999px;
-  background:var(--butter);font-size:12px;font-weight:700;color:var(--coffee-deep);
+.wk-banner b{font-family:var(--serif);font-size:15.5px;color:var(--espresso);display:block}
+.wk-banner span{font-size:12px;color:var(--mocha)}
+.wk-badge{
+  flex:0 0 auto;padding:4px 10px;border-radius:999px;
+  background:var(--paper);font-size:11.5px;font-weight:700;color:var(--coffee);
+  box-shadow:0 2px 6px -4px rgba(61,35,20,.2);
 }
 
-.days-list{display:flex;flex-direction:column;gap:12px}
-.day-card{
+.days-stack{display:flex;flex-direction:column;gap:14px}
+.day-sheet{
+  position:relative;
   background:var(--paper);
-  border:1.5px solid var(--line);
-  border-radius:22px;
-  padding:14px;
-  box-shadow:var(--shadow-sm);
-  transition:border-color .2s, box-shadow .2s;
+  border-radius:18px;
+  padding:15px 14px 13px;
+  box-shadow:var(--shadow-paper);
 }
-.day-card.is-today{
-  border-color:var(--blush-deep);
-  box-shadow:0 0 0 3px rgba(248,212,214,.55), var(--shadow);
+.day-sheet.is-today{
+  background:linear-gradient(180deg, #FFFDF9 0%, var(--blush-wash) 100%);
+  box-shadow:0 14px 32px -14px rgba(178,90,104,.35), 0 0 0 1.5px rgba(248,212,214,.95);
 }
-.day-card.is-done{
-  background:linear-gradient(180deg, #FFFDF9, #F9F5EE);
-  border-color:#D8C9BA;
+.day-sheet.is-today::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
+  width:68px;height:16px;border-radius:2px;background:rgba(248,212,214,.85);
 }
-.day-top{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-  margin-bottom:8px;
+.day-sheet.is-done{opacity:.92}
+
+.day-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:6px;
 }
-.day-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.day-num{
-  display:inline-flex;align-items:center;justify-content:center;
+.day-left{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.day-chip{
   padding:3px 9px;border-radius:999px;
-  background:var(--coffee);color:#FFFDF9;
-  font-size:11.5px;font-weight:700;
+  background:var(--coffee);color:var(--paper);
+  font-size:11px;font-weight:700;
 }
-.day-date{font-size:12.5px;font-weight:700;color:var(--coffee-soft)}
-.day-today-tag{
-  padding:2px 8px;border-radius:999px;
-  background:var(--blush);color:var(--blush-deep);
-  font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+.day-date{font-size:12px;font-weight:700;color:var(--mocha)}
+.hoy-stamp{
+  font-family:var(--script);font-size:19px;font-weight:700;color:var(--rose);line-height:1;
 }
-.day-count{
-  flex:0 0 auto;
-  padding:4px 9px;border-radius:999px;
-  font-size:12px;font-weight:700;
-  background:var(--cream);color:var(--coffee-soft);
-  border:1px solid var(--line);
+.day-frac{
+  font-family:var(--script);font-size:19px;font-weight:700;color:var(--coffee);
+  padding:1px 9px;border-radius:999px;background:var(--sand);
 }
-.day-card.is-done .day-count{
-  background:var(--blue);color:var(--coffee-deep);border-color:transparent;
-}
-.day-focus{
-  margin:0 0 10px;
-  font-family:var(--serif);
-  font-size:17.5px;font-weight:600;line-height:1.22;color:var(--coffee-deep);
+.day-sheet.is-done .day-frac{background:var(--blue);color:var(--espresso)}
+
+.day-title{
+  margin:0 0 11px;
+  font-family:var(--serif);font-size:17.5px;font-weight:600;line-height:1.2;color:var(--espresso);
 }
 
-/* Checkboxes */
-.tasks-4{display:flex;flex-direction:column;gap:7px}
-.task-row{
+.chk-list{display:flex;flex-direction:column;gap:8px}
+.chk-row{
   display:flex;align-items:flex-start;gap:10px;
-  padding:9px 10px;border-radius:14px;
-  background:var(--cream);
-  border:1px solid transparent;
-  cursor:pointer;
-  transition:background .15s, border-color .15s;
+  padding:8px 9px;border-radius:12px;
+  background:rgba(250,245,238,.82);
+  cursor:pointer;transition:background .15s;
 }
-.task-row:hover{border-color:var(--line)}
-.task-row.checked{background:#F3ECE4}
-.task-row.checked .task-txt{text-decoration:line-through;color:var(--coffee-soft)}
-.task-chk{
-  width:20px;height:20px;margin-top:1px;border-radius:6px;flex:0 0 auto;
-  border:1.8px solid #BDA999;background:var(--paper);
-  display:flex;align-items:center;justify-content:center;
-  color:#FFFDF9;transition:all .15s;
+.chk-row.checked{background:rgba(243,234,223,.65)}
+.chk-row.checked .chk-txt{text-decoration:line-through;color:var(--mocha)}
+.chk-box{
+  width:20px;height:20px;margin-top:2px;border-radius:50%;flex:0 0 auto;
+  border:1.6px solid rgba(94,56,35,.38);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;color:var(--paper);
+  transition:all .15s;
 }
-.task-row.checked .task-chk{
-  background:var(--coffee);border-color:var(--coffee);
+.chk-row.checked .chk-box{background:var(--coffee);border-color:var(--coffee)}
+.chk-box svg{width:11px;height:11px;stroke-width:2.8;opacity:0;transform:scale(.5);transition:all .15s}
+.chk-row.checked .chk-box svg{opacity:1;transform:scale(1)}
+.chk-body{flex:1;min-width:0}
+.blk-tag{
+  display:inline-block;padding:1px 7px;border-radius:999px;
+  font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--espresso);margin-bottom:3px;
 }
-.task-chk svg{width:13px;height:13px;stroke-width:2.5;opacity:0;transform:scale(.6);transition:all .15s}
-.task-row.checked .task-chk svg{opacity:1;transform:scale(1)}
-.task-body{flex:1 1 auto;min-width:0}
-.task-tag{
-  display:inline-block;
-  font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
-  padding:2px 7px;border-radius:6px;margin-bottom:3px;
-}
-.tag-ia{background:var(--blush);color:var(--coffee-deep)}
-.tag-ls{background:var(--blue);color:var(--coffee-deep)}
-.tag-ql{background:var(--butter);color:var(--coffee-deep)}
-.tag-pr{background:#E8DDD4;color:var(--coffee-deep)}
-.task-txt{display:block;font-size:13.2px;line-height:1.38;color:var(--coffee-deep)}
+.t-ia{background:var(--blush)}
+.t-ls{background:var(--blue)}
+.t-ql{background:var(--butter)}
+.t-pr{background:#E8DCD0}
+.chk-txt{display:block;font-size:13px;line-height:1.38;color:var(--espresso)}
 
-/* Expandable notes */
-.notes-details{
-  margin-top:10px;
-  border-top:1px dashed var(--line);
-  padding-top:8px;
-}
-.notes-details summary{
+/* Lined-paper sticky note for daily notes */
+.note-det{margin-top:10px}
+.note-det summary{
   list-style:none;cursor:pointer;
   display:flex;align-items:center;justify-content:space-between;
-  font-size:12.5px;font-weight:700;color:var(--coffee-soft);
-  padding:3px 2px;
+  font-family:var(--script);font-size:19px;color:var(--coffee);
+  padding:4px 4px 2px;
 }
-.notes-details summary::-webkit-details-marker{display:none}
-.notes-saved{font-size:11px;font-weight:600;color:var(--blush-deep)}
-.notes-area{
-  width:100%;min-height:66px;margin-top:7px;
-  padding:9px 11px;border-radius:12px;
-  border:1px solid var(--line);background:var(--cream);
-  font-size:13.5px;color:var(--coffee-deep);resize:vertical;
-  outline:none;
+.note-det summary::-webkit-details-marker{display:none}
+.note-status{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--rose)}
+.lined-note{
+  width:100%;min-height:78px;margin-top:5px;
+  padding:8px 12px;border:0;border-radius:10px;
+  background-color:var(--butter-wash);
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(94,56,35,.10) 23px,
+    rgba(94,56,35,.10) 24px
+  );
+  font-size:13px;line-height:24px;color:var(--espresso);
+  resize:vertical;outline:none;
+  box-shadow:inset 0 1px 3px rgba(61,35,20,.06);
 }
-.notes-area:focus{border-color:var(--coffee);background:var(--paper)}
 
-/* Roleplays Section */
-.rp-banner{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:24px;
-  padding:13px;
-  box-shadow:var(--shadow);
-  margin-bottom:16px;
+/* ==================== 5. AI ROLEPLAYS COLLAGE & INDEX CARDS ==================== */
+.rp-collage{
+  position:relative;
+  height:286px;
+  margin:0 0 22px;
 }
-.rp-banner-grid{
-  display:grid;grid-template-columns:1fr;gap:12px;align-items:center;
+.rp-pol-a{
+  width:48%;left:3%;top:6px;transform:rotate(-2.2deg);z-index:2;
 }
-@media(min-width:600px){
-  .rp-banner-grid{grid-template-columns:1.05fr 1fr}
+.rp-pol-b{
+  width:47%;right:3%;top:18px;transform:rotate(2.4deg);z-index:3;
 }
-.rp-banner .polaroid{margin-bottom:0}
-.rp-grid{
-  display:grid;grid-template-columns:1fr;gap:14px;
+.rp-sticky{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(-1.2deg);z-index:5;
+  background:var(--blush);
+  padding:7px 14px;border-radius:3px 3px 10px 3px;
+  box-shadow:0 8px 18px -10px rgba(61,35,20,.3);
+  text-align:center;white-space:nowrap;
 }
-@media(min-width:640px){
-  .rp-grid{grid-template-columns:1fr 1fr}
-}
+.rp-sticky b{font-family:var(--script);font-size:19px;color:var(--espresso);display:block;line-height:1}
+.rp-sticky span{font-size:10.5px;font-weight:700;color:var(--coffee)}
+
+.rp-stack{display:flex;flex-direction:column;gap:14px}
 .rp-card{
+  position:relative;
+  border-radius:18px;
+  padding:16px 15px 14px;
+  box-shadow:var(--shadow-paper);
   background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:15px;
-  box-shadow:var(--shadow-sm);
-  display:flex;flex-direction:column;gap:10px;
 }
-.rp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.rp-num{
-  font-family:var(--script);font-size:21px;font-weight:700;color:var(--blush-deep);line-height:1;
+.rp-card.tint-blush{background:linear-gradient(160deg, var(--blush-wash), var(--paper) 55%)}
+.rp-card.tint-blue{background:linear-gradient(160deg, var(--blue-wash), var(--paper) 55%)}
+.rp-card.tint-butter{background:linear-gradient(160deg, var(--butter-wash), var(--paper) 55%)}
+.rp-card::before{
+  content:"";position:absolute;top:-6px;right:24px;
+  width:44px;height:13px;border-radius:2px;
+  background:rgba(248,212,214,.75);transform:rotate(2deg);
 }
+.rp-card.tint-blue::before{background:rgba(191,213,244,.8);transform:rotate(-2deg)}
+.rp-card.tint-butter::before{background:rgba(253,241,194,.88);transform:rotate(1.5deg)}
+
+.rp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rp-tag{
+  font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mocha);
+}
+.rp-num{font-family:var(--script);font-size:22px;font-weight:700;color:var(--rose);line-height:1}
 .rp-card h3{
-  margin:0;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.2;color:var(--coffee-deep);
+  margin:0 0 5px;
+  font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.2;color:var(--espresso);
 }
-.rp-sit{margin:0;font-size:13.2px;color:var(--coffee-soft)}
-.rp-phrases{
-  background:var(--cream);border-radius:14px;padding:10px 11px;
-  display:flex;flex-direction:column;gap:7px;
+.rp-sit{margin:0 0 10px;font-size:13px;color:var(--mocha)}
+.rp-lines{
+  padding:9px 11px;border-radius:12px;
+  background:rgba(255,253,249,.78);
+  display:flex;flex-direction:column;gap:6px;margin-bottom:11px;
 }
-.rp-phrase{font-size:12.8px;line-height:1.35}
-.rp-phrase b{display:block;color:var(--coffee-deep);font-weight:700}
-.rp-phrase span{color:var(--coffee-soft)}
-.copy-btn{
-  margin-top:auto;
-  width:100%;
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:10px 14px;border-radius:14px;
-  border:1px solid rgba(94,56,35,.15);
-  background:var(--blush-soft);color:var(--coffee-deep);
-  font-size:13px;font-weight:700;cursor:pointer;
-  transition:all .15s;
+.rp-line{font-size:12.6px;line-height:1.34}
+.rp-line b{display:block;color:var(--espresso);font-weight:700}
+.rp-line span{color:var(--mocha)}
+.copy-pill{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 14px;border-radius:999px;border:0;
+  background:var(--coffee);color:var(--paper);
+  font-size:12.8px;font-weight:700;cursor:pointer;
+  transition:transform .12s, background .15s;
 }
-.copy-btn:hover{background:var(--blush)}
-.copy-btn.copied{background:var(--coffee);color:#FFFDF9;border-color:var(--coffee)}
+.copy-pill:active{transform:scale(.98)}
+.copy-pill.copied{background:var(--rose)}
 
-/* Vocabulary Section */
-.vocab-controls{
+/* ==================== 6. VOCABULARY FLASHCARD PINBOARD ==================== */
+.v-bar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  margin-bottom:10px;
+  margin-bottom:12px;
 }
-.vocab-tabs{
-  display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;
+.v-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+.v-tabs::-webkit-scrollbar{display:none}
+.v-pill{
+  flex:0 0 auto;white-space:nowrap;
+  padding:7px 12px;border-radius:999px;border:0;
+  background:var(--paper);box-shadow:0 2px 8px -4px rgba(61,35,20,.16);
+  font-size:12px;font-weight:700;color:var(--mocha);cursor:pointer;
 }
-.vocab-tabs::-webkit-scrollbar{display:none}
-.vtab{
-  flex:0 0 auto;
-  padding:7px 12px;border-radius:999px;
-  border:1px solid var(--line);background:var(--paper);
-  font-size:12.5px;font-weight:700;color:var(--coffee-soft);cursor:pointer;
+.v-pill.on{background:var(--blue);color:var(--espresso)}
+.v-quiz{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:999px;border:0;
+  background:var(--butter);color:var(--espresso);
+  font-size:12px;font-weight:700;cursor:pointer;
 }
-.vtab.on{background:var(--blue);color:var(--coffee-deep);border-color:rgba(53,89,138,.2)}
-.quiz-toggle{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 11px;border-radius:999px;
-  border:1px solid var(--line);background:var(--butter-soft);
-  font-size:12px;font-weight:700;color:var(--coffee-deep);cursor:pointer;
-}
-.quiz-toggle.on{background:var(--coffee);color:#FFFDF9;border-color:var(--coffee)}
+.v-quiz.on{background:var(--coffee);color:var(--paper)}
 
-.vocab-grid{
-  display:grid;grid-template-columns:1fr;gap:8px;
+.v-board{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
 }
-@media(min-width:560px){
-  .vocab-grid{grid-template-columns:1fr 1fr}
-}
-.vcard{
+.v-pin{
   background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:11px 13px;
-  box-shadow:var(--shadow-sm);
+  border-radius:14px;
+  padding:11px 11px 12px;
+  box-shadow:var(--shadow-paper);
   cursor:pointer;
-  transition:transform .12s, border-color .15s;
+  display:flex;flex-direction:column;gap:4px;
 }
-.vcard:active{transform:scale(.99)}
-.vcard-en{
-  font-family:var(--serif);font-size:16px;font-weight:600;color:var(--coffee-deep);
-  margin-bottom:3px;
-}
-.vcard-es{font-size:13px;color:var(--coffee-soft)}
-.vcard-note{font-size:11.5px;color:var(--blush-deep);margin-top:4px;font-weight:600}
-.vocab-grid.quiz-mode .vcard:not(.revealed) .vcard-es{
-  filter:blur(5px);user-select:none;opacity:.55;
-}
-.vocab-grid.quiz-mode .vcard:not(.revealed)::after{
-  content:"Toca para ver la traducción";
-  display:block;font-size:11px;color:var(--blue-deep);font-weight:700;margin-top:4px;
+.v-pin:nth-child(4n+1){background:linear-gradient(170deg, var(--paper), var(--blush-wash))}
+.v-pin:nth-child(4n+2){background:linear-gradient(170deg, var(--paper), var(--blue-wash))}
+.v-pin:nth-child(4n+3){background:linear-gradient(170deg, var(--paper), var(--butter-wash))}
+.v-en{font-family:var(--serif);font-size:14.5px;font-weight:600;line-height:1.2;color:var(--espresso)}
+.v-es{font-size:12.2px;line-height:1.3;color:var(--mocha)}
+.v-note{font-family:var(--script);font-size:16px;line-height:1.1;color:var(--rose);margin-top:2px}
+.v-board.quiz-mode .v-pin:not(.revealed) .v-es{filter:blur(5px);opacity:.45;user-select:none}
+.v-board.quiz-mode .v-pin:not(.revealed)::after{
+  content:"Toca para ver";font-size:10.5px;font-weight:700;color:var(--blue-ink);margin-top:2px;
 }
 
-/* Footer */
-.foot{
-  margin-top:36px;
-  padding:18px 16px;
-  border-radius:22px;
-  background:var(--paper);
-  border:1px solid var(--line);
-  text-align:center;
-  color:var(--coffee-soft);
-  font-size:13px;
+/* Footer scrapbook signoff */
+.signoff{
+  margin-top:34px;text-align:center;
+  padding:20px 14px;
 }
-.foot .note-script{font-size:23px;color:var(--coffee);display:block;margin-bottom:6px}
-.foot-links{
-  margin-top:10px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+.signoff .big-script{
+  font-family:var(--script);font-size:28px;color:var(--coffee);display:block;line-height:1.1;
 }
-.foot-links a{
-  padding:7px 13px;border-radius:999px;
-  background:var(--cream);border:1px solid var(--line);
-  font-weight:700;font-size:12.5px;color:var(--coffee);
+.signoff p{margin:6px 0 12px;font-size:12px;color:var(--mocha)}
+.signoff-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.signoff-links a{
+  padding:7px 14px;border-radius:999px;
+  background:var(--paper);box-shadow:0 2px 8px -4px rgba(61,35,20,.18);
+  font-size:12px;font-weight:700;color:var(--coffee);
 }
 </style>
 </head>
 <body>
 
-<!-- Reusable SVG Symbols (no emojis) -->
+<!-- Clean minimal SVG symbols (zero emojis) -->
 <svg style="display:none" aria-hidden="true">
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/><path d="M9 12h10"/></symbol>
-  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></symbol>
-  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V22"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-olive" viewBox="0 0 48 16"><path d="M4 11c11-4 27-4 40 0" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M15 9c-1-4 2-7 6-6-1 3-3 5-6 6zM24 8c0-4 3-7 7-5-1 3-4 5-7 5zM33 9c1-4 4-6 7-4-2 3-4 4-7 4z" stroke="currentColor" stroke-width="1.1" fill="none"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 12h15"/><path d="M14 7l5 5-5 5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
 </svg>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="nav-back" href="./"><svg class="ic ic-sm"><use href="#i-back"/></svg>Mi app</a>
-    <nav class="nav-links" aria-label="Secciones del plan">
-      <a class="nav-pill" href="#fases">Fases</a>
-      <a class="nav-pill" href="#plan54">54 días</a>
-      <a class="nav-pill" href="#roleplays">IA</a>
-      <a class="nav-pill" href="#vocab">Vocab</a>
-      <a class="nav-pill accent" href="./#expresiones">Nativo</a>
+    <a class="back-pill" href="./"><svg class="ic"><use href="#i-back"/></svg>Mi app</a>
+    <nav class="mini-nav" aria-label="Secciones">
+      <a href="#fases">Board</a>
+      <a href="#plan54">54 días</a>
+      <a href="#roleplays">IA</a>
+      <a href="#vocab">Vocab</a>
+      <a class="rose" href="./#expresiones">Nativo</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- 1. HERO + COUNTDOWN -->
-  <section class="hero" id="inicio">
-    <div class="hero-top">
-      <span class="badge"><svg class="ic ic-sm"><use href="#i-compass"/></svg>CCBC Jerusalem · 18 feb 2027</span>
-      <span class="badge pink">Nivel A2 → B1+</span>
+  <!-- 1. HERO MOODBOARD COLLAGE -->
+  <section id="inicio">
+    <div class="hero-mast">
+      <span class="hero-kicker">Jerusalem Study Journal · Spring 2027</span>
+      <h1>Rumbo a <em>Jerusalén</em></h1>
+      <span class="sub-hand">54 días de inglés · 2 horas al día · A2 → B1+</span>
     </div>
 
-    <div class="polaroid">
-      <img class="polaroid-img" src="app/img/israel/hero-jerusalem.webp" alt="Ilustración editorial de arcos de Jerusalén, rama de olivo, Biblia abierta, pasaporte, café helado y audífonos pastel" width="960" height="720" loading="eager">
-      <div class="polaroid-cap">
-        <span class="note-script">Rumbo a Jerusalén · 54 días</span>
-        <small>26 dic 2026 – 17 feb 2027</small>
+    <div class="collage-stage">
+      <div class="pol pol-left">
+        <span class="tape" style="top:-8px;left:18px;transform:rotate(-8deg)"></span>
+        <img src="app/img/israel/pin-jerusalem.webp" alt="Arcos dorados de piedra en Jerusalén al atardecer con olivo" width="720" height="960" loading="eager">
+        <span class="pol-cap">Jerusalem '27</span>
+      </div>
+      <div class="pol pol-right">
+        <span class="tape blue" style="top:-8px;right:16px;transform:rotate(6deg)"></span>
+        <img src="app/img/israel/pin-study.webp" alt="Mesa de estudio con latte helado, Biblia abierta, cuaderno y notas pastel" width="720" height="960" loading="eager">
+        <span class="pol-cap">2 hrs / día</span>
+      </div>
+      <div class="sticky-hero">
+        <b>CCBC Spring</b>
+        <span>Inicio · 18 feb 2027</span>
       </div>
     </div>
 
-    <h1>Tu plan urgente de inglés <em>rumbo a Israel</em></h1>
-    <p class="hero-lead">Dos horas al día divididas en cuatro bloques prácticos para llegar suelta y segura: pasar migración en Tel Aviv, moverte en Jerusalén, entender tus clases bíblicas y hacer amigas sin trabarte.</p>
-
-    <div class="stats-grid">
-      <div class="stat-box count">
-        <div class="stat-label">Cuenta regresiva</div>
-        <div class="stat-val" id="daysLeft">54 días</div>
-        <div class="stat-sub" id="countdownNote">para iniciar en CCBC</div>
+    <!-- Vintage Boarding Pass Countdown -->
+    <div class="ticket">
+      <div class="ticket-top">
+        <div>
+          <div class="route-sub">Boarding pass · Eli</div>
+          <div class="route-code">MEX <svg class="ic"><use href="#i-plane"/></svg> TLV</div>
+          <div class="route-sub" style="margin-top:2px">26 dic 2026 — 17 feb 2027</div>
+        </div>
+        <div class="ticket-count">
+          <div class="ticket-days" id="daysLeft">54 días</div>
+          <div class="ticket-days-sub" id="countdownNote">para despegar</div>
+        </div>
       </div>
-      <div class="stat-box prog">
-        <div class="stat-label">Tu progreso</div>
-        <div class="stat-val" id="pctDone">0%</div>
-        <div class="stat-sub" id="daysDoneSub">0 de 54 días completos</div>
+      <div class="ticket-tear"><span></span></div>
+      <div class="ticket-bot">
+        <div class="prog-row">
+          <b id="pctDone">0% completado</b>
+          <span id="blocksDoneLabel">0 / 216 bloques · 0/54 días</span>
+        </div>
+        <div class="ribbon-track"><div class="ribbon-fill" id="pbarFill"></div></div>
+        <div class="hero-btns">
+          <button type="button" class="pill-btn coffee" id="heroTodayBtn">
+            <svg class="ic"><use href="#i-cal"/></svg>Mi tarea de hoy
+          </button>
+          <a class="pill-btn blush" href="#roleplays">Roleplays con IA</a>
+        </div>
       </div>
-    </div>
-
-    <div class="pbar-wrap">
-      <div class="pbar-top">
-        <span>Avance acumulado del reto</span>
-        <span id="blocksDoneLabel">0 / 216 bloques</span>
-      </div>
-      <div class="pbar-track"><div class="pbar-fill" id="pbarFill"></div></div>
-    </div>
-
-    <div class="hero-actions">
-      <button type="button" class="btn btn-primary" id="heroTodayBtn">
-        <svg class="ic ic-sm"><use href="#i-calendar"/></svg>Ir a mi tarea de hoy
-      </button>
-      <a class="btn btn-soft" href="#roleplays">
-        <svg class="ic ic-sm"><use href="#i-chat"/></svg>Roleplays con IA
-      </a>
-      <a class="btn btn-outline" href="./#expresiones">
-        <svg class="ic ic-sm"><use href="#i-spark"/></svg>Como nativo
-      </a>
     </div>
   </section>
 
-  <!-- 2. 4-PHASE ILLUSTRATED ROADMAP -->
+  <div class="divider" aria-hidden="true"><svg width="48" height="16"><use href="#i-olive"/></svg></div>
+
+  <!-- 2. STAGGERED 2-COLUMN PINTEREST PINBOARD (4 PHASES) -->
   <section class="sec" id="fases">
     <div class="sec-head">
-      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-compass"/></svg>Mapa de 7 semanas</span>
-      <h2 class="sec-title">Cuatro fases para llegar <i>suelta</i></h2>
-      <p class="sec-sub">Cada etapa suma una habilidad concreta sin saturarte de teoría.</p>
+      <span class="sec-kicker">Mapa en 7 semanas</span>
+      <h2 class="sec-title">Tu <em>moodboard</em> de 4 fases</h2>
+      <span class="sec-script">un paso real cada quincena</span>
     </div>
 
-    <div class="phases-grid">
-      <article class="phase-card">
-        <div class="phase-img-wrap">
-          <img src="app/img/israel/phase1-base.webp" alt="Escritorio de estudio con cuaderno, flashcards pastel, café y audífonos" width="960" height="720" loading="lazy">
-          <span class="phase-pill">Fase 1 · Semanas 1–2</span>
+    <div class="masonry-4">
+      <article class="pin">
+        <span class="tape" style="top:-7px;left:50%;transform:translateX(-50%) rotate(-2deg)"></span>
+        <div class="pin-photo">
+          <img src="app/img/israel/pin-study.webp" alt="Estudio con café helado, Biblia y cuaderno" width="720" height="960" loading="lazy">
+          <span class="pin-tag">Sem 1–2</span>
         </div>
-        <div>
-          <div class="phase-dates">26 dic – 8 ene · Días 1 al 14</div>
+        <div class="pin-body">
+          <div class="pin-dates">26 dic – 8 ene</div>
           <h3>Base rápida y oído</h3>
-          <p class="phase-goal">Activar tus tiempos verbales clave y acostumbrar el oído al inglés real sin traducir todo al español.</p>
+          <ul class="pin-notes">
+            <li>Tiempos clave sin dudar (<em>have/has, would/could</em>).</li>
+            <li>Preguntas rápidas y cero subtítulos en español.</li>
+          </ul>
         </div>
-        <ul class="phase-list">
-          <li><span class="phase-dot dot-pink"></span><span>Dominar presente, pasado, futuro, <em>have/has</em> y <em>would/could</em> al hablar.</span></li>
-          <li><span class="phase-dot dot-pink"></span><span>Hacer preguntas rápidas con <em>do, did, can, could, where, how much</em>.</span></li>
-          <li><span class="phase-dot dot-pink"></span><span>Adiós subtítulos en español: todo video va con subtítulos en inglés.</span></li>
-        </ul>
       </article>
 
-      <article class="phase-card">
-        <div class="phase-img-wrap">
-          <img src="app/img/israel/phase2-travel.webp" alt="Maleta vintage con estampas, pasaporte rosa, pase de abordar y silueta de Jerusalén" width="960" height="720" loading="lazy">
-          <span class="phase-pill">Fase 2 · Semanas 3–4</span>
+      <article class="pin stagger">
+        <span class="tape blue" style="top:-7px;left:50%;transform:translateX(-50%) rotate(2deg)"></span>
+        <div class="pin-photo">
+          <img src="app/img/israel/pin-travel.webp" alt="Pasaporte rosa, lentes, maleta crema y café" width="720" height="960" loading="lazy">
+          <span class="pin-tag">Sem 3–4</span>
         </div>
-        <div>
-          <div class="phase-dates">9 – 22 ene · Días 15 al 28</div>
+        <div class="pin-body">
+          <div class="pin-dates">9 – 22 ene</div>
           <h3>Viaje y vida diaria</h3>
-          <p class="phase-goal">Resolver cada paso real del viaje y tus primeros días viviendo en Jerusalén con calma.</p>
+          <ul class="pin-notes">
+            <li>Aeropuerto, migración Ben Gurion y transporte.</li>
+            <li>Mercado, cafés, farmacia y vida en el campus.</li>
+          </ul>
         </div>
-        <ul class="phase-list">
-          <li><span class="phase-dot dot-blue"></span><span>Simulacros completos de aeropuerto, migración en Ben Gurion y maletas.</span></li>
-          <li><span class="phase-dot dot-blue"></span><span>Transporte, compras en el shuk, restaurantes y convivencia en el campus.</span></li>
-          <li><span class="phase-dot dot-blue"></span><span>Farmacia y salud: explicar piel sensible, alergias o malestar digestivo.</span></li>
-        </ul>
       </article>
 
-      <article class="phase-card">
-        <div class="phase-img-wrap">
-          <img src="app/img/israel/phase3-bible.webp" alt="Biblia abierta en patio de piedra de Jerusalén con cuaderno, marcatextos pastel y café" width="960" height="720" loading="lazy">
-          <span class="phase-pill">Fase 3 · Semanas 5–6</span>
+      <article class="pin">
+        <span class="tape butter" style="top:-7px;left:50%;transform:translateX(-50%) rotate(-1.5deg)"></span>
+        <div class="pin-photo">
+          <img src="app/img/israel/pin-bible.webp" alt="Biblia abierta en patio de piedra con café y marcatextos pastel" width="720" height="960" loading="lazy">
+          <span class="pin-tag">Sem 5–6</span>
         </div>
-        <div>
-          <div class="phase-dates">23 ene – 5 feb · Días 29 al 42</div>
-          <h3>Clases bíblicas y conversación profunda</h3>
-          <p class="phase-goal">Entender enseñanzas completas, tomar notas en inglés y compartir tu fe y opiniones en grupo.</p>
+        <div class="pin-body">
+          <div class="pin-dates">23 ene – 5 feb</div>
+          <h3>Clases bíblicas</h3>
+          <ul class="pin-notes">
+            <li>Vocabulario bíblico y resumir enseñanzas de 20m.</li>
+            <li>Opinar en clase y contar tu testimonio.</li>
+          </ul>
         </div>
-        <ul class="phase-list">
-          <li><span class="phase-dot dot-butter"></span><span>Vocabulario bíblico esencial: libros, versículos, gracia, pacto, discipulado.</span></li>
-          <li><span class="phase-dot dot-butter"></span><span>Escuchar enseñanzas de 15–20 min y resumir la idea principal en voz alta.</span></li>
-          <li><span class="phase-dot dot-butter"></span><span>Contar tu testimonio y hacer preguntas con naturalidad en clase.</span></li>
-        </ul>
       </article>
 
-      <article class="phase-card">
-        <div class="phase-img-wrap">
-          <img src="app/img/israel/phase4-immersion.webp" alt="Dos amigas platicando con café helado en una calle soleada de Jerusalén" width="960" height="720" loading="lazy">
-          <span class="phase-pill">Fase 4 · Semana 7</span>
+      <article class="pin stagger">
+        <span class="tape sand" style="top:-7px;left:50%;transform:translateX(-50%) rotate(2.5deg)"></span>
+        <div class="pin-photo">
+          <img src="app/img/israel/pin-cafe.webp" alt="Mesa de café soleada con dos lattes helados y rosas pastel" width="720" height="960" loading="lazy">
+          <span class="pin-tag">Sem 7</span>
         </div>
-        <div>
-          <div class="phase-dates">6 – 17 feb · Días 43 al 54</div>
+        <div class="pin-body">
+          <div class="pin-dates">6 – 17 feb</div>
           <h3>Inmersión total</h3>
-          <p class="phase-goal">Cambiar el chip a inglés la mayor parte del día y cerrar con simulacros largos sin pausar.</p>
+          <ul class="pin-notes">
+            <li>Pensar y narrar tu día 100% en inglés.</li>
+            <li>Simulacros completos de llegada y pláticas largas.</li>
+          </ul>
         </div>
-        <ul class="phase-list">
-          <li><span class="phase-dot dot-coffee"></span><span>Pensar, anotar pendientes y narrar tu día en inglés sin cambiar a español.</span></li>
-          <li><span class="phase-dot dot-coffee"></span><span>Simulacros completos: llegada a Tel Aviv, primer día en CCBC y pláticas largas.</span></li>
-          <li><span class="phase-dot dot-coffee"></span><span>Entrevista final de confianza lista para despegar el 18 de febrero.</span></li>
-        </ul>
       </article>
     </div>
   </section>
 
-  <!-- 3. DAILY ROUTINE -->
+  <div class="divider" aria-hidden="true"><svg width="48" height="16"><use href="#i-olive"/></svg></div>
+
+  <!-- 3. HANDWRITTEN DAILY AGENDA (2-HOUR ROUTINE) -->
   <section class="sec" id="rutina">
     <div class="sec-head">
-      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-spark"/></svg>Tu fórmula diaria</span>
-      <h2 class="sec-title">2 horas en <i>4 bloques</i> de 30 min</h2>
-      <p class="sec-sub">Puedes hacerlos seguidos o repartidos en mañana y tarde; lo importante es marcar los 4 cada día.</p>
+      <span class="sec-kicker">Agenda diaria · 2 horas</span>
+      <h2 class="sec-title">Cuatro bloques de <em>30 min</em></h2>
+      <span class="sec-script">hábito bonito, sin saturarte</span>
     </div>
 
-    <div class="routine-grid">
-      <div class="block-card b1">
-        <div class="block-ico"><svg class="ic ic-lg"><use href="#i-chat"/></svg></div>
-        <div>
-          <span class="block-time">Bloque 1 · 30 min</span>
-          <h3>Conversación con IA</h3>
-          <p>15 min de roleplay del tema del día (sin traductor) + 15 min pidiendo correcciones naturales y repitiendo en voz alta.</p>
-        </div>
+    <div class="journal-page">
+      <span class="tape" style="top:-8px;right:24px;transform:rotate(3deg)"></span>
+      <div class="journal-head">
+        <b>Mi rutina cada día</b>
+        <span>4 / 4 bloques</span>
       </div>
 
-      <div class="block-card b2">
-        <div class="block-ico"><svg class="ic ic-lg"><use href="#i-headphones"/></svg></div>
-        <div>
-          <span class="block-time">Bloque 2 · 30 min</span>
-          <h3>Listening + Shadowing</h3>
-          <p>Video o enseñanza bíblica corta con subtítulos en inglés. Pausa frase por frase y repítela imitando el ritmo y la entonación.</p>
-        </div>
+      <div class="agenda-item">
+        <span class="agenda-time">30m</span>
+        <span class="hl hl-pink">Conversación con IA</span>
+        <p>15 min de roleplay del tema del día (sin traductor) + 15 min de correcciones para sonar natural.</p>
       </div>
 
-      <div class="block-card b3">
-        <div class="block-ico"><svg class="ic ic-lg"><use href="#i-book"/></svg></div>
-        <div>
-          <span class="block-time">Bloque 3 · 30 min</span>
-          <h3>Quick Learning + Tu app</h3>
-          <p>20 min de avance en tu libro 5A / plataforma QL + 10 min en <a class="inline-link" href="./#expresiones">Expresiones como nativo</a> con audio normal y lento.</p>
-        </div>
+      <div class="agenda-item">
+        <span class="agenda-time">30m</span>
+        <span class="hl hl-blue">Listening + Shadowing</span>
+        <p>Video o enseñanza bíblica corta con subtítulos en inglés; pausa frase por frase y repítela en voz alta.</p>
       </div>
 
-      <div class="block-card b4">
-        <div class="block-ico"><svg class="ic ic-lg"><use href="#i-pen"/></svg></div>
-        <div>
-          <span class="block-time">Bloque 4 · 30 min</span>
-          <h3>Producción propia</h3>
-          <p>Escribe 6–8 líneas o graba una nota de voz de 2 min contando tu día, resumiendo un pasaje o aplicando tus 5 palabras nuevas.</p>
-        </div>
+      <div class="agenda-item">
+        <span class="agenda-time">30m</span>
+        <span class="hl hl-butter">Quick Learning + Tu app</span>
+        <p>20 min en tu libro 5A / plataforma QL + 10 min en <a href="./#expresiones">Expresiones como nativo</a> con audio normal y lento.</p>
+      </div>
+
+      <div class="agenda-item">
+        <span class="agenda-time">30m</span>
+        <span class="hl hl-sand">Producción propia</span>
+        <p>Párrafo de 6–8 líneas o nota de voz de 2 min contando tu día o resumiendo un pasaje en inglés.</p>
       </div>
     </div>
   </section>
 
-  <!-- 4. INTERACTIVE 54-DAY TRACKER -->
+  <div class="divider" aria-hidden="true"><svg width="48" height="16"><use href="#i-olive"/></svg></div>
+
+  <!-- 4. TACTILE PASTEL PLANNER (54 DAYS) -->
   <section class="sec" id="plan54">
     <div class="sec-head">
-      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-calendar"/></svg>Checklist interactivo</span>
-      <h2 class="sec-title">Plan de los <i>54 días</i></h2>
-      <p class="sec-sub">Tu avance y tus notas de cada día se guardan automáticamente en este dispositivo.</p>
+      <span class="sec-kicker">Planner interactivo</span>
+      <h2 class="sec-title">Tus <em>54 días</em> paso a paso</h2>
+      <span class="sec-script">todo se guarda automático en tu celular</span>
     </div>
 
-    <div class="week-bar" id="weekBar" role="tablist" aria-label="Filtrar por semana"></div>
-    <div class="week-summary" id="weekSummary"></div>
-    <div class="days-list" id="daysList"></div>
+    <div class="wk-strip" id="weekBar" role="tablist" aria-label="Semanas del plan"></div>
+    <div class="wk-banner" id="weekSummary"></div>
+    <div class="days-stack" id="daysList"></div>
   </section>
+
+  <div class="divider" aria-hidden="true"><svg width="48" height="16"><use href="#i-olive"/></svg></div>
 
   <!-- 5. AI ROLEPLAYS -->
   <section class="sec" id="roleplays">
     <div class="sec-head">
-      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-chat"/></svg>Práctica real</span>
-      <h2 class="sec-title">Conversaciones con <i>IA</i></h2>
-      <p class="sec-sub">8 escenarios clave listos para copiar y pegar en el chat o practicar en voz alta.</p>
+      <span class="sec-kicker">Práctica real</span>
+      <h2 class="sec-title">Conversaciones con <em>IA</em></h2>
+      <span class="sec-script">copia, pega y habla en voz alta</span>
     </div>
 
-    <div class="rp-banner">
-      <div class="rp-banner-grid">
-        <div class="polaroid tape-blue">
-          <img class="polaroid-img" src="app/img/israel/roleplay-ai.webp" alt="Ilustración de una joven practicando inglés con audífonos pastel, teléfono y cuaderno" width="960" height="720" loading="lazy">
-          <div class="polaroid-cap">
-            <span class="note-script">Habla sin miedo a equivocarte</span>
-            <small>15 min roleplay + 15 min feedback</small>
-          </div>
-        </div>
-        <div>
-          <span class="badge blue" style="margin-bottom:8px">Cómo sacarle el máximo jugo</span>
-          <h3 style="margin:0 0 6px;font-family:var(--serif);font-size:20px;color:var(--coffee-deep)">Copia el prompt y arranca en segundos</h3>
-          <p style="margin:0 0 10px;font-size:13.5px;color:var(--coffee-soft)">Cada prompt ya le indica a la IA que hable contigo en inglés claro nivel A2–B1, te haga una pregunta a la vez y al final te corrija con frases más naturales.</p>
-          <p style="margin:0;font-size:13px;color:var(--coffee);font-weight:600">Tip: lee tus respuestas en voz alta antes de enviarlas para entrenar tu boca al mismo tiempo.</p>
-        </div>
+    <div class="rp-collage">
+      <div class="pol rp-pol-a">
+        <span class="tape blue" style="top:-7px;left:16px;transform:rotate(-5deg)"></span>
+        <img src="app/img/israel/pin-voice.webp" alt="Audífonos crema, café helado, cuaderno y teléfono junto a la ventana" width="720" height="960" loading="lazy">
+        <span class="pol-cap">Speak out loud</span>
+      </div>
+      <div class="pol rp-pol-b">
+        <span class="tape butter" style="top:-7px;right:14px;transform:rotate(5deg)"></span>
+        <img src="app/img/israel/pin-cafe.webp" alt="Dos cafés helados y cuaderno en mesa de mármol" width="720" height="960" loading="lazy">
+        <span class="pol-cap">Coffee chat</span>
+      </div>
+      <div class="rp-sticky">
+        <b>8 escenarios listos</b>
+        <span>15 min charla + correcciones</span>
       </div>
     </div>
 
-    <div class="rp-grid" id="roleplaysGrid"></div>
+    <div class="rp-stack" id="roleplaysGrid"></div>
   </section>
 
-  <!-- 6. ESSENTIAL VOCABULARY -->
+  <div class="divider" aria-hidden="true"><svg width="48" height="16"><use href="#i-olive"/></svg></div>
+
+  <!-- 6. VOCABULARY PINBOARD -->
   <section class="sec" id="vocab">
     <div class="sec-head">
-      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-book"/></svg>Kit de supervivencia</span>
-      <h2 class="sec-title">Vocabulario esencial para <i>Israel y CCBC</i></h2>
-      <p class="sec-sub">Frases cortas y naturales organizadas por situación. Activa el modo repaso para tapar las traducciones.</p>
+      <span class="sec-kicker">Flashcards de bolsillo</span>
+      <h2 class="sec-title">Vocabulario para <em>Israel y CCBC</em></h2>
+      <span class="sec-script">toca modo repaso para probarte</span>
     </div>
 
-    <div class="vocab-controls">
-      <div class="vocab-tabs" id="vocabTabs" role="tablist"></div>
-      <button type="button" class="quiz-toggle" id="quizToggle">
-        <svg class="ic ic-sm"><use href="#i-eye"/></svg><span>Modo repaso</span>
+    <div class="v-bar">
+      <div class="v-tabs" id="vocabTabs" role="tablist"></div>
+      <button type="button" class="v-quiz" id="quizToggle">
+        <svg class="ic"><use href="#i-eye"/></svg><span>Modo repaso</span>
       </button>
     </div>
 
-    <div class="vocab-grid" id="vocabGrid"></div>
+    <div class="v-board" id="vocabGrid"></div>
   </section>
 
-  <footer class="foot">
-    <span class="note-script">You've got this, Eli — nos vemos en Jerusalén</span>
-    <div>Guardado local exclusivo en <strong>ql_israel_v1</strong> · Sin tocar tu cuaderno ni tu avance de 4B/5A.</div>
-    <div class="foot-links">
+  <footer class="signoff">
+    <span class="big-script">You've got this, Eli — nos vemos en Jerusalén</span>
+    <p>Progreso guardado en <strong>ql_israel_v1</strong> sin tocar tu cuaderno ni tu avance 4B/5A.</p>
+    <div class="signoff-links">
       <a href="./">Volver a mi app</a>
-      <a href="./#expresiones">Expresiones como nativo</a>
-      <a href="#inicio">Subir al inicio</a>
+      <a href="./#expresiones">Como nativo</a>
+      <a href="#inicio">Arriba</a>
     </div>
   </footer>
 </main>
@@ -924,29 +951,20 @@ a{color:inherit;text-decoration:none}
 'use strict';
 
 var STORAGE_KEY = 'ql_israel_v1';
-
-// Start date: Dec 26, 2026 (Day 1) -> Feb 17, 2027 (Day 54). Target arrival/start: Feb 18, 2027.
-var START_Y = 2026, START_M = 11, START_D = 26; // month is 0-indexed (11 = Dec)
-var TARGET_Y = 2027, TARGET_M = 1, TARGET_D = 18; // Feb 18, 2027
-
+var START_Y = 2026, START_M = 11, START_D = 26;
+var TARGET_Y = 2027, TARGET_M = 1, TARGET_D = 18;
 var DAYS_ES = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 var MONTHS_ES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
-function dateForDay(dayNum){
-  return new Date(START_Y, START_M, START_D + (dayNum - 1));
-}
-function fmtDate(d){
-  return DAYS_ES[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_ES[d.getMonth()];
-}
+function dateForDay(dayNum){ return new Date(START_Y, START_M, START_D + (dayNum - 1)); }
+function fmtDate(d){ return DAYS_ES[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_ES[d.getMonth()]; }
 function getTodayDayNum(){
   var now = new Date();
   var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   var startMid = new Date(START_Y, START_M, START_D);
-  var diff = Math.round((todayMid - startMid) / 86400000) + 1;
-  return diff;
+  return Math.round((todayMid - startMid) / 86400000) + 1;
 }
 
-// Load & save state
 function loadState(){
   try{
     var raw = localStorage.getItem(STORAGE_KEY);
@@ -966,7 +984,6 @@ function saveState(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
 }
 
-// Weeks metadata (Semana 1-6 = 7 days each, Semana 7 = 12 days final immersion: Feb 6 - Feb 17)
 var WEEKS = [
   { id:1, label:'Sem 1', range:'26 dic – 1 ene', phase:'Fase 1 · Base rápida y oído', start:1, end:7 },
   { id:2, label:'Sem 2', range:'2 – 8 ene', phase:'Fase 1 · Base rápida y oído', start:8, end:14 },
@@ -1224,7 +1241,7 @@ var VOCAB = [
   }
 ];
 
-// Countdown & Progress
+
 function updateCountdown(){
   var now = new Date();
   var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1234,16 +1251,16 @@ function updateCountdown(){
   var note = document.getElementById('countdownNote');
   if(diff > 1){
     el.textContent = diff + ' días';
-    note.textContent = 'para iniciar el 18 de feb';
+    note.textContent = 'para el 18 de feb';
   }else if(diff === 1){
     el.textContent = '1 día';
-    note.textContent = '¡Mañana inicia CCBC Jerusalem!';
+    note.textContent = 'mañana inicia CCBC';
   }else if(diff === 0){
-    el.textContent = '¡Hoy!';
-    note.textContent = 'Bienvenida a CCBC Jerusalem';
+    el.textContent = 'Hoy';
+    note.textContent = 'Bienvenida a Jerusalén';
   }else{
     el.textContent = 'En curso';
-    note.textContent = 'Semestre Primavera 2027';
+    note.textContent = 'CCBC Spring 2027';
   }
 }
 
@@ -1256,21 +1273,18 @@ function getDayCount(dayNum){
 }
 
 function updateProgressUI(){
-  var totalBlocks = 0;
-  var fullDays = 0;
+  var totalBlocks = 0, fullDays = 0;
   for(var d=1; d<=54; d++){
     var n = getDayCount(d);
     totalBlocks += n;
     if(n === 4) fullDays++;
   }
   var pct = Math.round((totalBlocks / 216) * 100);
-  document.getElementById('pctDone').textContent = pct + '%';
-  document.getElementById('daysDoneSub').textContent = fullDays + ' de 54 días completos';
-  document.getElementById('blocksDoneLabel').textContent = totalBlocks + ' / 216 bloques';
+  document.getElementById('pctDone').textContent = pct + '% completado';
+  document.getElementById('blocksDoneLabel').textContent = totalBlocks + ' / 216 bloques · ' + fullDays + '/54 días';
   document.getElementById('pbarFill').style.width = pct + '%';
 }
 
-// Active week state
 var todayNum = getTodayDayNum();
 var clampedToday = Math.max(1, Math.min(54, todayNum));
 function weekOfDay(d){
@@ -1287,7 +1301,7 @@ function renderWeekBar(){
 
   var btnToday = document.createElement('button');
   btnToday.type = 'button';
-  btnToday.className = 'wk-btn today-btn';
+  btnToday.className = 'wk-pill hoy';
   btnToday.textContent = 'Hoy (Día ' + clampedToday + ')';
   btnToday.onclick = jumpToToday;
   bar.appendChild(btnToday);
@@ -1295,7 +1309,7 @@ function renderWeekBar(){
   WEEKS.forEach(function(w){
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'wk-btn' + (w.id === activeWeek ? ' on' : '');
+    b.className = 'wk-pill' + (w.id === activeWeek ? ' on' : '');
     b.textContent = w.label;
     b.setAttribute('role','tab');
     b.setAttribute('aria-selected', w.id === activeWeek ? 'true' : 'false');
@@ -1312,17 +1326,16 @@ function renderWeekSummary(){
   var w = WEEKS[activeWeek - 1];
   var done = 0, total = (w.end - w.start + 1) * 4;
   for(var d=w.start; d<=w.end; d++) done += getDayCount(d);
-  var sum = document.getElementById('weekSummary');
-  sum.innerHTML =
+  document.getElementById('weekSummary').innerHTML =
     '<div><b>Semana ' + w.id + ' · ' + w.range + '</b><span>' + w.phase + '</span></div>' +
-    '<div class="week-pill-prog">' + done + ' / ' + total + ' bloques</div>';
+    '<div class="wk-badge">' + done + ' / ' + total + '</div>';
 }
 
 var BLOCK_META = [
-  { label:'IA · 30 min', cls:'tag-ia' },
-  { label:'Listening · 30 min', cls:'tag-ls' },
-  { label:'QL + App · 30 min', cls:'tag-ql' },
-  { label:'Producción · 30 min', cls:'tag-pr' }
+  { label:'IA · 30 min', cls:'t-ia' },
+  { label:'Listening · 30 min', cls:'t-ls' },
+  { label:'QL + App · 30 min', cls:'t-ql' },
+  { label:'Producción · 30 min', cls:'t-pr' }
 ];
 
 function renderDays(){
@@ -1340,41 +1353,41 @@ function renderDays(){
       var isToday = (dayNum === clampedToday && todayNum >= 1 && todayNum <= 54) || (dayNum === 1 && todayNum < 1);
 
       var card = document.createElement('article');
-      card.className = 'day-card' + (isToday ? ' is-today' : '') + (doneCount === 4 ? ' is-done' : '');
+      card.className = 'day-sheet' + (isToday ? ' is-today' : '') + (doneCount === 4 ? ' is-done' : '');
       card.id = 'day-' + dayNum;
 
-      var top = document.createElement('div');
-      top.className = 'day-top';
-      top.innerHTML =
-        '<div class="day-meta">' +
-          '<span class="day-num">Día ' + dayNum + '</span>' +
+      var head = document.createElement('div');
+      head.className = 'day-head';
+      head.innerHTML =
+        '<div class="day-left">' +
+          '<span class="day-chip">Día ' + dayNum + '</span>' +
           '<span class="day-date">' + fmtDate(dt) + '</span>' +
-          (isToday ? '<span class="day-today-tag">Hoy</span>' : '') +
+          (isToday ? '<span class="hoy-stamp">Hoy</span>' : '') +
         '</div>' +
-        '<span class="day-count" id="cnt-' + dayNum + '">' + doneCount + '/4</span>';
-      card.appendChild(top);
+        '<span class="day-frac" id="cnt-' + dayNum + '">' + doneCount + '/4</span>';
+      card.appendChild(head);
 
       var h3 = document.createElement('h3');
-      h3.className = 'day-focus';
+      h3.className = 'day-title';
       h3.textContent = item[0];
       card.appendChild(h3);
 
-      var tasksWrap = document.createElement('div');
-      tasksWrap.className = 'tasks-4';
+      var listEl = document.createElement('div');
+      listEl.className = 'chk-list';
 
       for(var i=0; i<4; i++){
         (function(idx){
           var row = document.createElement('div');
-          row.className = 'task-row' + (checks[idx] ? ' checked' : '');
+          row.className = 'chk-row' + (checks[idx] ? ' checked' : '');
           row.setAttribute('role','checkbox');
           row.setAttribute('aria-checked', checks[idx] ? 'true' : 'false');
           row.tabIndex = 0;
 
           row.innerHTML =
-            '<span class="task-chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>' +
-            '<span class="task-body">' +
-              '<span class="task-tag ' + BLOCK_META[idx].cls + '">' + BLOCK_META[idx].label + '</span>' +
-              '<span class="task-txt">' + item[idx + 1] + '</span>' +
+            '<span class="chk-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+            '<span class="chk-body">' +
+              '<span class="blk-tag ' + BLOCK_META[idx].cls + '">' + BLOCK_META[idx].label + '</span>' +
+              '<span class="chk-txt">' + item[idx + 1] + '</span>' +
             '</span>';
 
           function toggle(){
@@ -1397,37 +1410,36 @@ function renderDays(){
           row.onkeydown = function(e){
             if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
           };
-          tasksWrap.appendChild(row);
+          listEl.appendChild(row);
         })(i);
       }
-      card.appendChild(tasksWrap);
+      card.appendChild(listEl);
 
-      // Expandable notes per day
       var existingNote = state.notes[String(dayNum)] || '';
       var det = document.createElement('details');
-      det.className = 'notes-details';
+      det.className = 'note-det';
       if(existingNote.trim()) det.open = true;
 
       var sumEl = document.createElement('summary');
-      var savedBadge = document.createElement('span');
-      savedBadge.className = 'notes-saved';
-      savedBadge.textContent = existingNote.trim() ? 'Con notas' : 'Agregar';
-      sumEl.innerHTML = '<span>Mis notas / 5 palabras nuevas de hoy</span>';
-      sumEl.appendChild(savedBadge);
+      var stSpan = document.createElement('span');
+      stSpan.className = 'note-status';
+      stSpan.textContent = existingNote.trim() ? 'Con notas' : '+ Escribir';
+      sumEl.innerHTML = '<span>5 palabras nuevas / notas de hoy</span>';
+      sumEl.appendChild(stSpan);
       det.appendChild(sumEl);
 
       var ta = document.createElement('textarea');
-      ta.className = 'notes-area';
-      ta.placeholder = 'Escribe aquí tus 5 palabras nuevas, una frase natural que aprendiste o cómo te fue hoy…';
+      ta.className = 'lined-note';
+      ta.placeholder = 'Apunta tus 5 palabras nuevas o frases naturales de hoy…';
       ta.value = existingNote;
       var timer = null;
       ta.addEventListener('input', function(){
         clearTimeout(timer);
-        savedBadge.textContent = 'Guardando…';
+        stSpan.textContent = 'Guardando…';
         timer = setTimeout(function(){
           state.notes[String(dayNum)] = ta.value;
           saveState();
-          savedBadge.textContent = ta.value.trim() ? 'Guardado' : 'Agregar';
+          stSpan.textContent = ta.value.trim() ? 'Guardado' : '+ Escribir';
         }, 250);
       });
       det.appendChild(ta);
@@ -1448,27 +1460,22 @@ function jumpToToday(){
   }, 40);
 }
 
-// Render 8 Roleplays
 function copyText(text, btn){
   function markDone(){
     btn.classList.add('copied');
-    btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-check"/></svg><span>Copiado para pegar en IA</span>';
+    btn.innerHTML = '<svg class="ic"><use href="#i-check"/></svg><span>Copiado para pegar en IA</span>';
     setTimeout(function(){
       btn.classList.remove('copied');
-      btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-copy"/></svg><span>Copiar prompt para IA</span>';
+      btn.innerHTML = '<svg class="ic"><use href="#i-copy"/></svg><span>Copiar prompt para IA</span>';
     }, 2200);
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(markDone).catch(fallback);
-  }else{
-    fallback();
-  }
+  }else{ fallback(); }
   function fallback(){
     var t = document.createElement('textarea');
-    t.value = text;
-    t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t);
-    t.select();
+    t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
     try{ document.execCommand('copy'); }catch(e){}
     document.body.removeChild(t);
     markDone();
@@ -1478,27 +1485,28 @@ function copyText(text, btn){
 function renderRoleplays(){
   var grid = document.getElementById('roleplaysGrid');
   grid.innerHTML = '';
-  ROLEPLAYS.forEach(function(rp){
+  var tints = ['tint-blush','tint-blue','tint-butter',''];
+  ROLEPLAYS.forEach(function(rp, idx){
     var card = document.createElement('article');
-    card.className = 'rp-card';
+    card.className = 'rp-card ' + tints[idx % tints.length];
 
     var phrasesHtml = rp.phrases.map(function(p){
-      return '<div class="rp-phrase"><b>' + p[0] + '</b><span>' + p[1] + '</span></div>';
+      return '<div class="rp-line"><b>' + p[0] + '</b><span>' + p[1] + '</span></div>';
     }).join('');
 
     card.innerHTML =
-      '<div class="rp-head">' +
-        '<span class="badge ' + rp.tagClass + '">' + rp.tag + '</span>' +
+      '<div class="rp-top">' +
+        '<span class="rp-tag">' + rp.tag + '</span>' +
         '<span class="rp-num">#' + rp.num + '</span>' +
       '</div>' +
       '<h3>' + rp.title + '</h3>' +
       '<p class="rp-sit">' + rp.situation + '</p>' +
-      '<div class="rp-phrases">' + phrasesHtml + '</div>';
+      '<div class="rp-lines">' + phrasesHtml + '</div>';
 
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'copy-btn';
-    btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-copy"/></svg><span>Copiar prompt para IA</span>';
+    btn.className = 'copy-pill';
+    btn.innerHTML = '<svg class="ic"><use href="#i-copy"/></svg><span>Copiar prompt para IA</span>';
     btn.onclick = function(){ copyText(rp.prompt, btn); };
     card.appendChild(btn);
 
@@ -1506,7 +1514,6 @@ function renderRoleplays(){
   });
 }
 
-// Render Essential Vocabulary
 var activeVocab = VOCAB[0].id;
 var quizMode = false;
 
@@ -1516,29 +1523,24 @@ function renderVocab(){
   VOCAB.forEach(function(cat){
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'vtab' + (cat.id === activeVocab ? ' on' : '');
+    b.className = 'v-pill' + (cat.id === activeVocab ? ' on' : '');
     b.textContent = cat.label;
-    b.onclick = function(){
-      activeVocab = cat.id;
-      renderVocab();
-    };
+    b.onclick = function(){ activeVocab = cat.id; renderVocab(); };
     tabs.appendChild(b);
   });
 
   var grid = document.getElementById('vocabGrid');
-  grid.className = 'vocab-grid' + (quizMode ? ' quiz-mode' : '');
+  grid.className = 'v-board' + (quizMode ? ' quiz-mode' : '');
   grid.innerHTML = '';
   var current = VOCAB.find(function(c){ return c.id === activeVocab; }) || VOCAB[0];
   current.items.forEach(function(it){
     var c = document.createElement('div');
-    c.className = 'vcard';
+    c.className = 'v-pin';
     c.innerHTML =
-      '<div class="vcard-en">' + it.en + '</div>' +
-      '<div class="vcard-es">' + it.es + '</div>' +
-      '<div class="vcard-note">' + it.note + '</div>';
-    c.onclick = function(){
-      if(quizMode) c.classList.toggle('revealed');
-    };
+      '<div class="v-en">' + it.en + '</div>' +
+      '<div class="v-es">' + it.es + '</div>' +
+      '<div class="v-note">' + it.note + '</div>';
+    c.onclick = function(){ if(quizMode) c.classList.toggle('revealed'); };
     grid.appendChild(c);
   });
 }
@@ -1552,7 +1554,6 @@ document.getElementById('quizToggle').onclick = function(){
 
 document.getElementById('heroTodayBtn').onclick = jumpToToday;
 
-// Init
 updateCountdown();
 updateProgressUI();
 renderWeekBar();
