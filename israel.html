@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan Israel · 54 días de inglés · Eli</title>
+<meta name="theme-color" content="#FDF8F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Fraunces';src:url(app/fonts/fraunces.woff2) format('woff2');font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(app/fonts/fraunces-i.woff2) format('woff2');font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(app/fonts/dmsans.woff2) format('woff2');font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(app/fonts/dmsans-i.woff2) format('woff2');font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:'Caveat';src:url(app/fonts/caveat.woff2) format('woff2');font-weight:400 700;font-display:swap}
+
+:root{
+  --cream:#FDF8F3;
+  --paper:#FFFDF9;
+  --coffee:#5E3823;
+  --coffee-deep:#3B2316;
+  --coffee-soft:#856351;
+  --blush:#F8D4D6;
+  --blush-soft:#FDEEEF;
+  --blush-deep:#A64B5D;
+  --blue:#BFD5F4;
+  --blue-soft:#EEF5FD;
+  --blue-deep:#35598A;
+  --butter:#FDF1C2;
+  --butter-soft:#FEF9E4;
+  --butter-deep:#82621A;
+  --line:#ECE0D6;
+  --shadow:0 2px 6px rgba(94,56,35,.05), 0 14px 32px -16px rgba(94,56,35,.22);
+  --shadow-sm:0 2px 10px -4px rgba(94,56,35,.14);
+  --radius:22px;
+  --radius-sm:14px;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+  --script:'Caveat',cursive;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--cream)}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--coffee-deep);
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(640px 420px at 105% 0%, rgba(248,212,214,.48), transparent 62%),
+    radial-gradient(560px 380px at -10% 24%, rgba(191,213,244,.38), transparent 62%),
+    radial-gradient(520px 380px at 95% 65%, rgba(253,241,194,.45), transparent 60%);
+  background-attachment:fixed;
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{display:block;max-width:100%}
+button,input,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ic-sm{width:15px;height:15px}
+.ic-lg{width:22px;height:22px}
+
+/* Sticky top bar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(253,248,243,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:10px 14px;
+  padding-top:max(10px, env(safe-area-inset-top));
+}
+.topbar-in{
+  max-width:760px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.nav-back{
+  flex:0 0 auto;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 10px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line);
+  font-size:13px;font-weight:600;color:var(--coffee);
+  box-shadow:var(--shadow-sm);
+}
+.nav-back:active{transform:scale(.97)}
+.nav-links{
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-pill{
+  flex:0 0 auto;white-space:nowrap;
+  padding:6px 9px;border-radius:999px;
+  font-size:12px;font-weight:600;color:var(--coffee-soft);
+  background:transparent;border:1px solid transparent;
+  transition:background .15s,color .15s;
+}
+.nav-pill:hover,.nav-pill:focus-visible{background:var(--blush-soft);color:var(--coffee)}
+.nav-pill.accent{background:var(--blush);color:var(--coffee-deep);border-color:rgba(94,56,35,.1)}
+
+/* Main container */
+.wrap{
+  max-width:760px;
+  margin:0 auto;
+  padding:16px 14px 68px;
+}
+
+/* Section headers */
+.sec{margin-top:30px;scroll-margin-top:68px}
+.sec-head{margin-bottom:14px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--coffee-soft);
+}
+.sec-title{
+  margin:4px 0 4px;
+  font-family:var(--serif);
+  font-size:clamp(23px,6.2vw,30px);
+  font-weight:600;line-height:1.12;letter-spacing:-.02em;
+  color:var(--coffee-deep);
+}
+.sec-title i{font-style:italic;color:var(--blush-deep);font-weight:500}
+.sec-sub{margin:0;font-size:14px;color:var(--coffee-soft)}
+.note-script{
+  font-family:var(--script);
+  font-size:20px;line-height:1.15;color:var(--coffee);
+}
+
+/* Hero Card */
+.hero{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.hero-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:12px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  padding:5px 10px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.01em;
+  background:var(--butter);color:var(--coffee-deep);
+  border:1px solid rgba(94,56,35,.12);
+}
+.badge.pink{background:var(--blush);color:var(--coffee-deep)}
+.badge.blue{background:var(--blue);color:var(--coffee-deep)}
+.badge.cream{background:var(--cream);color:var(--coffee)}
+
+/* Polaroid frame */
+.polaroid{
+  position:relative;
+  background:#FFFDF9;
+  padding:8px 8px 12px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  box-shadow:0 8px 24px -12px rgba(94,56,35,.26);
+  margin-bottom:16px;
+}
+.polaroid::before{
+  content:"";
+  position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:74px;height:18px;border-radius:4px;
+  background:rgba(248,212,214,.78);
+  border:1px solid rgba(94,56,35,.08);
+  z-index:2;
+}
+.polaroid.tape-blue::before{background:rgba(191,213,244,.82);transform:translateX(-50%) rotate(1.5deg)}
+.polaroid.tape-yellow::before{background:rgba(253,241,194,.88);transform:translateX(-50%) rotate(-1.5deg)}
+.polaroid-img{
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:13px;
+  background:var(--cream);
+}
+.polaroid-cap{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:8px;padding:0 4px;
+}
+.polaroid-cap .note-script{font-size:19px;color:var(--coffee)}
+.polaroid-cap small{font-size:11.5px;color:var(--coffee-soft);font-weight:600}
+
+.hero h1{
+  margin:0 0 8px;
+  font-family:var(--serif);
+  font-size:clamp(26px,7.2vw,36px);
+  font-weight:600;line-height:1.08;letter-spacing:-.025em;
+  color:var(--coffee-deep);
+}
+.hero h1 em{font-style:italic;color:var(--blush-deep);font-weight:500}
+.hero-lead{margin:0 0 16px;font-size:14.5px;color:var(--coffee-soft)}
+
+/* Countdown & progress grid */
+.stats-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:14px;
+}
+.stat-box{
+  border-radius:18px;
+  padding:12px 13px;
+  border:1px solid var(--line);
+}
+.stat-box.count{background:linear-gradient(145deg, var(--blush-soft), var(--paper))}
+.stat-box.prog{background:linear-gradient(145deg, var(--blue-soft), var(--paper))}
+.stat-label{font-size:11.5px;font-weight:700;color:var(--coffee-soft);text-transform:uppercase;letter-spacing:.05em}
+.stat-val{
+  margin-top:3px;
+  font-family:var(--serif);
+  font-size:28px;font-weight:700;line-height:1.05;color:var(--coffee-deep);
+}
+.stat-sub{margin-top:3px;font-size:12px;color:var(--coffee-soft)}
+
+.pbar-wrap{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:11px 13px;
+  margin-bottom:14px;
+}
+.pbar-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12.5px;font-weight:700;color:var(--coffee);
+  margin-bottom:7px;
+}
+.pbar-track{
+  width:100%;height:10px;border-radius:999px;
+  background:#EFE4DA;overflow:hidden;
+}
+.pbar-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg, var(--blush-deep), #D78B97, var(--blue-deep));
+  transition:width .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.hero-actions{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 15px;border-radius:999px;border:1px solid transparent;
+  font-size:13.5px;font-weight:700;cursor:pointer;
+  transition:transform .12s, background .15s, box-shadow .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--coffee);color:#FFFDF9;box-shadow:0 8px 18px -10px rgba(94,56,35,.65)}
+.btn-soft{background:var(--butter);color:var(--coffee-deep);border-color:rgba(94,56,35,.12)}
+.btn-outline{background:var(--paper);color:var(--coffee);border-color:var(--line)}
+
+/* 4-Phase Illustrated Roadmap */
+.phases-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+}
+@media(min-width:640px){
+  .phases-grid{grid-template-columns:1fr 1fr}
+}
+.phase-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:13px;
+  box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px;
+}
+.phase-img-wrap{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  aspect-ratio:4/3;
+  background:var(--cream);
+}
+.phase-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.phase-pill{
+  position:absolute;top:10px;left:10px;
+  padding:5px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;
+  color:var(--coffee-deep);
+  background:rgba(255,253,249,.93);
+  border:1px solid rgba(94,56,35,.12);
+  backdrop-filter:blur(6px);
+}
+.phase-dates{font-size:12px;font-weight:700;color:var(--coffee-soft);letter-spacing:.02em}
+.phase-card h3{
+  margin:2px 0 4px;
+  font-family:var(--serif);
+  font-size:19px;font-weight:600;line-height:1.18;color:var(--coffee-deep);
+}
+.phase-goal{margin:0;font-size:13.5px;color:var(--coffee-soft)}
+.phase-list{
+  margin:4px 0 0;padding:0;list-style:none;
+  display:flex;flex-direction:column;gap:6px;
+}
+.phase-list li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:13px;color:var(--coffee-deep);
+  background:var(--cream);
+  padding:7px 10px;border-radius:11px;
+}
+.phase-dot{
+  width:7px;height:7px;border-radius:50%;margin-top:6px;flex:0 0 auto;
+}
+.dot-pink{background:var(--blush-deep)}
+.dot-blue{background:var(--blue-deep)}
+.dot-butter{background:var(--butter-deep)}
+.dot-coffee{background:var(--coffee)}
+
+/* Daily Routine 4 blocks */
+.routine-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+@media(min-width:540px){
+  .routine-grid{grid-template-columns:1fr 1fr}
+}
+.block-card{
+  border-radius:20px;
+  padding:14px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  box-shadow:var(--shadow-sm);
+  display:flex;gap:12px;align-items:flex-start;
+}
+.block-card.b1{background:linear-gradient(155deg, var(--blush-soft), var(--paper))}
+.block-card.b2{background:linear-gradient(155deg, var(--blue-soft), var(--paper))}
+.block-card.b3{background:linear-gradient(155deg, var(--butter-soft), var(--paper))}
+.block-card.b4{background:linear-gradient(155deg, #F6EDE5, var(--paper))}
+.block-ico{
+  width:40px;height:40px;border-radius:13px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:1px solid rgba(94,56,35,.12);
+  color:var(--coffee);
+}
+.block-time{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--coffee-soft);margin-bottom:2px;
+}
+.block-card h3{margin:0 0 4px;font-family:var(--serif);font-size:16.5px;color:var(--coffee-deep)}
+.block-card p{margin:0;font-size:13px;color:var(--coffee-soft)}
+.block-card a.inline-link{
+  color:var(--blush-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;
+}
+
+/* 54-Day Interactive Tracker */
+.week-bar{
+  display:flex;align-items:center;gap:7px;
+  overflow-x:auto;padding:4px 0 10px;
+  scrollbar-width:none;
+}
+.week-bar::-webkit-scrollbar{display:none}
+.wk-btn{
+  flex:0 0 auto;
+  padding:8px 13px;border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  font-size:13px;font-weight:700;color:var(--coffee-soft);
+  cursor:pointer;white-space:nowrap;
+  transition:all .15s;
+}
+.wk-btn.on{
+  background:var(--coffee);color:#FFFDF9;border-color:var(--coffee);
+  box-shadow:0 6px 14px -8px rgba(94,56,35,.7);
+}
+.wk-btn.today-btn{
+  background:var(--blush);color:var(--coffee-deep);border-color:rgba(94,56,35,.14);
+}
+.week-summary{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px 14px;
+  margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;
+}
+.week-summary b{font-family:var(--serif);font-size:16px;color:var(--coffee-deep);display:block}
+.week-summary span{font-size:12.5px;color:var(--coffee-soft)}
+.week-pill-prog{
+  padding:5px 11px;border-radius:999px;
+  background:var(--butter);font-size:12px;font-weight:700;color:var(--coffee-deep);
+}
+
+.days-list{display:flex;flex-direction:column;gap:12px}
+.day-card{
+  background:var(--paper);
+  border:1.5px solid var(--line);
+  border-radius:22px;
+  padding:14px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .2s, box-shadow .2s;
+}
+.day-card.is-today{
+  border-color:var(--blush-deep);
+  box-shadow:0 0 0 3px rgba(248,212,214,.55), var(--shadow);
+}
+.day-card.is-done{
+  background:linear-gradient(180deg, #FFFDF9, #F9F5EE);
+  border-color:#D8C9BA;
+}
+.day-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  margin-bottom:8px;
+}
+.day-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.day-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:3px 9px;border-radius:999px;
+  background:var(--coffee);color:#FFFDF9;
+  font-size:11.5px;font-weight:700;
+}
+.day-date{font-size:12.5px;font-weight:700;color:var(--coffee-soft)}
+.day-today-tag{
+  padding:2px 8px;border-radius:999px;
+  background:var(--blush);color:var(--blush-deep);
+  font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+}
+.day-count{
+  flex:0 0 auto;
+  padding:4px 9px;border-radius:999px;
+  font-size:12px;font-weight:700;
+  background:var(--cream);color:var(--coffee-soft);
+  border:1px solid var(--line);
+}
+.day-card.is-done .day-count{
+  background:var(--blue);color:var(--coffee-deep);border-color:transparent;
+}
+.day-focus{
+  margin:0 0 10px;
+  font-family:var(--serif);
+  font-size:17.5px;font-weight:600;line-height:1.22;color:var(--coffee-deep);
+}
+
+/* Checkboxes */
+.tasks-4{display:flex;flex-direction:column;gap:7px}
+.task-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 10px;border-radius:14px;
+  background:var(--cream);
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:background .15s, border-color .15s;
+}
+.task-row:hover{border-color:var(--line)}
+.task-row.checked{background:#F3ECE4}
+.task-row.checked .task-txt{text-decoration:line-through;color:var(--coffee-soft)}
+.task-chk{
+  width:20px;height:20px;margin-top:1px;border-radius:6px;flex:0 0 auto;
+  border:1.8px solid #BDA999;background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  color:#FFFDF9;transition:all .15s;
+}
+.task-row.checked .task-chk{
+  background:var(--coffee);border-color:var(--coffee);
+}
+.task-chk svg{width:13px;height:13px;stroke-width:2.5;opacity:0;transform:scale(.6);transition:all .15s}
+.task-row.checked .task-chk svg{opacity:1;transform:scale(1)}
+.task-body{flex:1 1 auto;min-width:0}
+.task-tag{
+  display:inline-block;
+  font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 7px;border-radius:6px;margin-bottom:3px;
+}
+.tag-ia{background:var(--blush);color:var(--coffee-deep)}
+.tag-ls{background:var(--blue);color:var(--coffee-deep)}
+.tag-ql{background:var(--butter);color:var(--coffee-deep)}
+.tag-pr{background:#E8DDD4;color:var(--coffee-deep)}
+.task-txt{display:block;font-size:13.2px;line-height:1.38;color:var(--coffee-deep)}
+
+/* Expandable notes */
+.notes-details{
+  margin-top:10px;
+  border-top:1px dashed var(--line);
+  padding-top:8px;
+}
+.notes-details summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12.5px;font-weight:700;color:var(--coffee-soft);
+  padding:3px 2px;
+}
+.notes-details summary::-webkit-details-marker{display:none}
+.notes-saved{font-size:11px;font-weight:600;color:var(--blush-deep)}
+.notes-area{
+  width:100%;min-height:66px;margin-top:7px;
+  padding:9px 11px;border-radius:12px;
+  border:1px solid var(--line);background:var(--cream);
+  font-size:13.5px;color:var(--coffee-deep);resize:vertical;
+  outline:none;
+}
+.notes-area:focus{border-color:var(--coffee);background:var(--paper)}
+
+/* Roleplays Section */
+.rp-banner{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:13px;
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+.rp-banner-grid{
+  display:grid;grid-template-columns:1fr;gap:12px;align-items:center;
+}
+@media(min-width:600px){
+  .rp-banner-grid{grid-template-columns:1.05fr 1fr}
+}
+.rp-banner .polaroid{margin-bottom:0}
+.rp-grid{
+  display:grid;grid-template-columns:1fr;gap:14px;
+}
+@media(min-width:640px){
+  .rp-grid{grid-template-columns:1fr 1fr}
+}
+.rp-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:15px;
+  box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:10px;
+}
+.rp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rp-num{
+  font-family:var(--script);font-size:21px;font-weight:700;color:var(--blush-deep);line-height:1;
+}
+.rp-card h3{
+  margin:0;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.2;color:var(--coffee-deep);
+}
+.rp-sit{margin:0;font-size:13.2px;color:var(--coffee-soft)}
+.rp-phrases{
+  background:var(--cream);border-radius:14px;padding:10px 11px;
+  display:flex;flex-direction:column;gap:7px;
+}
+.rp-phrase{font-size:12.8px;line-height:1.35}
+.rp-phrase b{display:block;color:var(--coffee-deep);font-weight:700}
+.rp-phrase span{color:var(--coffee-soft)}
+.copy-btn{
+  margin-top:auto;
+  width:100%;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 14px;border-radius:14px;
+  border:1px solid rgba(94,56,35,.15);
+  background:var(--blush-soft);color:var(--coffee-deep);
+  font-size:13px;font-weight:700;cursor:pointer;
+  transition:all .15s;
+}
+.copy-btn:hover{background:var(--blush)}
+.copy-btn.copied{background:var(--coffee);color:#FFFDF9;border-color:var(--coffee)}
+
+/* Vocabulary Section */
+.vocab-controls{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.vocab-tabs{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;
+}
+.vocab-tabs::-webkit-scrollbar{display:none}
+.vtab{
+  flex:0 0 auto;
+  padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);
+  font-size:12.5px;font-weight:700;color:var(--coffee-soft);cursor:pointer;
+}
+.vtab.on{background:var(--blue);color:var(--coffee-deep);border-color:rgba(53,89,138,.2)}
+.quiz-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--butter-soft);
+  font-size:12px;font-weight:700;color:var(--coffee-deep);cursor:pointer;
+}
+.quiz-toggle.on{background:var(--coffee);color:#FFFDF9;border-color:var(--coffee)}
+
+.vocab-grid{
+  display:grid;grid-template-columns:1fr;gap:8px;
+}
+@media(min-width:560px){
+  .vocab-grid{grid-template-columns:1fr 1fr}
+}
+.vcard{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:11px 13px;
+  box-shadow:var(--shadow-sm);
+  cursor:pointer;
+  transition:transform .12s, border-color .15s;
+}
+.vcard:active{transform:scale(.99)}
+.vcard-en{
+  font-family:var(--serif);font-size:16px;font-weight:600;color:var(--coffee-deep);
+  margin-bottom:3px;
+}
+.vcard-es{font-size:13px;color:var(--coffee-soft)}
+.vcard-note{font-size:11.5px;color:var(--blush-deep);margin-top:4px;font-weight:600}
+.vocab-grid.quiz-mode .vcard:not(.revealed) .vcard-es{
+  filter:blur(5px);user-select:none;opacity:.55;
+}
+.vocab-grid.quiz-mode .vcard:not(.revealed)::after{
+  content:"Toca para ver la traducción";
+  display:block;font-size:11px;color:var(--blue-deep);font-weight:700;margin-top:4px;
+}
+
+/* Footer */
+.foot{
+  margin-top:36px;
+  padding:18px 16px;
+  border-radius:22px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  text-align:center;
+  color:var(--coffee-soft);
+  font-size:13px;
+}
+.foot .note-script{font-size:23px;color:var(--coffee);display:block;margin-bottom:6px}
+.foot-links{
+  margin-top:10px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.foot-links a{
+  padding:7px 13px;border-radius:999px;
+  background:var(--cream);border:1px solid var(--line);
+  font-weight:700;font-size:12.5px;color:var(--coffee);
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG Symbols (no emojis) -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/><path d="M9 12h10"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V22"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="nav-back" href="./"><svg class="ic ic-sm"><use href="#i-back"/></svg>Mi app</a>
+    <nav class="nav-links" aria-label="Secciones del plan">
+      <a class="nav-pill" href="#fases">Fases</a>
+      <a class="nav-pill" href="#plan54">54 días</a>
+      <a class="nav-pill" href="#roleplays">IA</a>
+      <a class="nav-pill" href="#vocab">Vocab</a>
+      <a class="nav-pill accent" href="./#expresiones">Como nativo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. HERO + COUNTDOWN -->
+  <section class="hero" id="inicio">
+    <div class="hero-top">
+      <span class="badge"><svg class="ic ic-sm"><use href="#i-compass"/></svg>CCBC Jerusalem · 18 feb 2027</span>
+      <span class="badge pink">Nivel A2 → B1+</span>
+    </div>
+
+    <div class="polaroid">
+      <img class="polaroid-img" src="app/img/israel/hero-jerusalem.webp" alt="Ilustración editorial de arcos de Jerusalén, rama de olivo, Biblia abierta, pasaporte, café helado y audífonos pastel" width="960" height="720" loading="eager">
+      <div class="polaroid-cap">
+        <span class="note-script">Rumbo a Jerusalén · 54 días</span>
+        <small>26 dic 2026 – 17 feb 2027</small>
+      </div>
+    </div>
+
+    <h1>Tu plan urgente de inglés <em>rumbo a Israel</em></h1>
+    <p class="hero-lead">Dos horas al día divididas en cuatro bloques prácticos para llegar suelta y segura: pasar migración en Tel Aviv, moverte en Jerusalén, entender tus clases bíblicas y hacer amigas sin trabarte.</p>
+
+    <div class="stats-grid">
+      <div class="stat-box count">
+        <div class="stat-label">Cuenta regresiva</div>
+        <div class="stat-val" id="daysLeft">54 días</div>
+        <div class="stat-sub" id="countdownNote">para iniciar en CCBC</div>
+      </div>
+      <div class="stat-box prog">
+        <div class="stat-label">Tu progreso</div>
+        <div class="stat-val" id="pctDone">0%</div>
+        <div class="stat-sub" id="daysDoneSub">0 de 54 días completos</div>
+      </div>
+    </div>
+
+    <div class="pbar-wrap">
+      <div class="pbar-top">
+        <span>Avance acumulado del reto</span>
+        <span id="blocksDoneLabel">0 / 216 bloques</span>
+      </div>
+      <div class="pbar-track"><div class="pbar-fill" id="pbarFill"></div></div>
+    </div>
+
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary" id="heroTodayBtn">
+        <svg class="ic ic-sm"><use href="#i-calendar"/></svg>Ir a mi tarea de hoy
+      </button>
+      <a class="btn btn-soft" href="#roleplays">
+        <svg class="ic ic-sm"><use href="#i-chat"/></svg>Roleplays con IA
+      </a>
+      <a class="btn btn-outline" href="./#expresiones">
+        <svg class="ic ic-sm"><use href="#i-spark"/></svg>Como nativo
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. 4-PHASE ILLUSTRATED ROADMAP -->
+  <section class="sec" id="fases">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-compass"/></svg>Mapa de 7 semanas</span>
+      <h2 class="sec-title">Cuatro fases para llegar <i>suelta</i></h2>
+      <p class="sec-sub">Cada etapa suma una habilidad concreta sin saturarte de teoría.</p>
+    </div>
+
+    <div class="phases-grid">
+      <article class="phase-card">
+        <div class="phase-img-wrap">
+          <img src="app/img/israel/phase1-base.webp" alt="Escritorio de estudio con cuaderno, flashcards pastel, café y audífonos" width="960" height="720" loading="lazy">
+          <span class="phase-pill">Fase 1 · Semanas 1–2</span>
+        </div>
+        <div>
+          <div class="phase-dates">26 dic – 8 ene · Días 1 al 14</div>
+          <h3>Base rápida y oído</h3>
+          <p class="phase-goal">Activar tus tiempos verbales clave y acostumbrar el oído al inglés real sin traducir todo al español.</p>
+        </div>
+        <ul class="phase-list">
+          <li><span class="phase-dot dot-pink"></span><span>Dominar presente, pasado, futuro, <em>have/has</em> y <em>would/could</em> al hablar.</span></li>
+          <li><span class="phase-dot dot-pink"></span><span>Hacer preguntas rápidas con <em>do, did, can, could, where, how much</em>.</span></li>
+          <li><span class="phase-dot dot-pink"></span><span>Adiós subtítulos en español: todo video va con subtítulos en inglés.</span></li>
+        </ul>
+      </article>
+
+      <article class="phase-card">
+        <div class="phase-img-wrap">
+          <img src="app/img/israel/phase2-travel.webp" alt="Maleta vintage con estampas, pasaporte rosa, pase de abordar y silueta de Jerusalén" width="960" height="720" loading="lazy">
+          <span class="phase-pill">Fase 2 · Semanas 3–4</span>
+        </div>
+        <div>
+          <div class="phase-dates">9 – 22 ene · Días 15 al 28</div>
+          <h3>Viaje y vida diaria</h3>
+          <p class="phase-goal">Resolver cada paso real del viaje y tus primeros días viviendo en Jerusalén con calma.</p>
+        </div>
+        <ul class="phase-list">
+          <li><span class="phase-dot dot-blue"></span><span>Simulacros completos de aeropuerto, migración en Ben Gurion y maletas.</span></li>
+          <li><span class="phase-dot dot-blue"></span><span>Transporte, compras en el shuk, restaurantes y convivencia en el campus.</span></li>
+          <li><span class="phase-dot dot-blue"></span><span>Farmacia y salud: explicar piel sensible, alergias o malestar digestivo.</span></li>
+        </ul>
+      </article>
+
+      <article class="phase-card">
+        <div class="phase-img-wrap">
+          <img src="app/img/israel/phase3-bible.webp" alt="Biblia abierta en patio de piedra de Jerusalén con cuaderno, marcatextos pastel y café" width="960" height="720" loading="lazy">
+          <span class="phase-pill">Fase 3 · Semanas 5–6</span>
+        </div>
+        <div>
+          <div class="phase-dates">23 ene – 5 feb · Días 29 al 42</div>
+          <h3>Clases bíblicas y conversación profunda</h3>
+          <p class="phase-goal">Entender enseñanzas completas, tomar notas en inglés y compartir tu fe y opiniones en grupo.</p>
+        </div>
+        <ul class="phase-list">
+          <li><span class="phase-dot dot-butter"></span><span>Vocabulario bíblico esencial: libros, versículos, gracia, pacto, discipulado.</span></li>
+          <li><span class="phase-dot dot-butter"></span><span>Escuchar enseñanzas de 15–20 min y resumir la idea principal en voz alta.</span></li>
+          <li><span class="phase-dot dot-butter"></span><span>Contar tu testimonio y hacer preguntas con naturalidad en clase.</span></li>
+        </ul>
+      </article>
+
+      <article class="phase-card">
+        <div class="phase-img-wrap">
+          <img src="app/img/israel/phase4-immersion.webp" alt="Dos amigas platicando con café helado en una calle soleada de Jerusalén" width="960" height="720" loading="lazy">
+          <span class="phase-pill">Fase 4 · Semana 7</span>
+        </div>
+        <div>
+          <div class="phase-dates">6 – 17 feb · Días 43 al 54</div>
+          <h3>Inmersión total</h3>
+          <p class="phase-goal">Cambiar el chip a inglés la mayor parte del día y cerrar con simulacros largos sin pausar.</p>
+        </div>
+        <ul class="phase-list">
+          <li><span class="phase-dot dot-coffee"></span><span>Pensar, anotar pendientes y narrar tu día en inglés sin cambiar a español.</span></li>
+          <li><span class="phase-dot dot-coffee"></span><span>Simulacros completos: llegada a Tel Aviv, primer día en CCBC y pláticas largas.</span></li>
+          <li><span class="phase-dot dot-coffee"></span><span>Entrevista final de confianza lista para despegar el 18 de febrero.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. DAILY ROUTINE -->
+  <section class="sec" id="rutina">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-spark"/></svg>Tu fórmula diaria</span>
+      <h2 class="sec-title">2 horas en <i>4 bloques</i> de 30 min</h2>
+      <p class="sec-sub">Puedes hacerlos seguidos o repartidos en mañana y tarde; lo importante es marcar los 4 cada día.</p>
+    </div>
+
+    <div class="routine-grid">
+      <div class="block-card b1">
+        <div class="block-ico"><svg class="ic ic-lg"><use href="#i-chat"/></svg></div>
+        <div>
+          <span class="block-time">Bloque 1 · 30 min</span>
+          <h3>Conversación con IA</h3>
+          <p>15 min de roleplay del tema del día (sin traductor) + 15 min pidiendo correcciones naturales y repitiendo en voz alta.</p>
+        </div>
+      </div>
+
+      <div class="block-card b2">
+        <div class="block-ico"><svg class="ic ic-lg"><use href="#i-headphones"/></svg></div>
+        <div>
+          <span class="block-time">Bloque 2 · 30 min</span>
+          <h3>Listening + Shadowing</h3>
+          <p>Video o enseñanza bíblica corta con subtítulos en inglés. Pausa frase por frase y repítela imitando el ritmo y la entonación.</p>
+        </div>
+      </div>
+
+      <div class="block-card b3">
+        <div class="block-ico"><svg class="ic ic-lg"><use href="#i-book"/></svg></div>
+        <div>
+          <span class="block-time">Bloque 3 · 30 min</span>
+          <h3>Quick Learning + Tu app</h3>
+          <p>20 min de avance en tu libro 5A / plataforma QL + 10 min en <a class="inline-link" href="./#expresiones">Expresiones como nativo</a> con audio normal y lento.</p>
+        </div>
+      </div>
+
+      <div class="block-card b4">
+        <div class="block-ico"><svg class="ic ic-lg"><use href="#i-pen"/></svg></div>
+        <div>
+          <span class="block-time">Bloque 4 · 30 min</span>
+          <h3>Producción propia</h3>
+          <p>Escribe 6–8 líneas o graba una nota de voz de 2 min contando tu día, resumiendo un pasaje o aplicando tus 5 palabras nuevas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE 54-DAY TRACKER -->
+  <section class="sec" id="plan54">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-calendar"/></svg>Checklist interactivo</span>
+      <h2 class="sec-title">Plan de los <i>54 días</i></h2>
+      <p class="sec-sub">Tu avance y tus notas de cada día se guardan automáticamente en este dispositivo.</p>
+    </div>
+
+    <div class="week-bar" id="weekBar" role="tablist" aria-label="Filtrar por semana"></div>
+    <div class="week-summary" id="weekSummary"></div>
+    <div class="days-list" id="daysList"></div>
+  </section>
+
+  <!-- 5. AI ROLEPLAYS -->
+  <section class="sec" id="roleplays">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-chat"/></svg>Práctica real</span>
+      <h2 class="sec-title">Conversaciones con <i>IA</i></h2>
+      <p class="sec-sub">8 escenarios clave listos para copiar y pegar en el chat o practicar en voz alta.</p>
+    </div>
+
+    <div class="rp-banner">
+      <div class="rp-banner-grid">
+        <div class="polaroid tape-blue">
+          <img class="polaroid-img" src="app/img/israel/roleplay-ai.webp" alt="Ilustración de una joven practicando inglés con audífonos pastel, teléfono y cuaderno" width="960" height="720" loading="lazy">
+          <div class="polaroid-cap">
+            <span class="note-script">Habla sin miedo a equivocarte</span>
+            <small>15 min roleplay + 15 min feedback</small>
+          </div>
+        </div>
+        <div>
+          <span class="badge blue" style="margin-bottom:8px">Cómo sacarle el máximo jugo</span>
+          <h3 style="margin:0 0 6px;font-family:var(--serif);font-size:20px;color:var(--coffee-deep)">Copia el prompt y arranca en segundos</h3>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--coffee-soft)">Cada prompt ya le indica a la IA que hable contigo en inglés claro nivel A2–B1, te haga una pregunta a la vez y al final te corrija con frases más naturales.</p>
+          <p style="margin:0;font-size:13px;color:var(--coffee);font-weight:600">Tip: lee tus respuestas en voz alta antes de enviarlas para entrenar tu boca al mismo tiempo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rp-grid" id="roleplaysGrid"></div>
+  </section>
+
+  <!-- 6. ESSENTIAL VOCABULARY -->
+  <section class="sec" id="vocab">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic ic-sm"><use href="#i-book"/></svg>Kit de supervivencia</span>
+      <h2 class="sec-title">Vocabulario esencial para <i>Israel y CCBC</i></h2>
+      <p class="sec-sub">Frases cortas y naturales organizadas por situación. Activa el modo repaso para tapar las traducciones.</p>
+    </div>
+
+    <div class="vocab-controls">
+      <div class="vocab-tabs" id="vocabTabs" role="tablist"></div>
