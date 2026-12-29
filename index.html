@@ -254,7 +254,7 @@ document.querySelectorAll('#lvbar [data-lv]').forEach(function(b){b.onclick=func
 if(!ls(VK))ls(VK,'5A');paintLv();
 (function(){var k='ql_app_streak_v1',d=new Date(),td=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),y=new Date(d-864e5),yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate(),o={};try{o=JSON.parse(ls(k)||'{}')||{}}catch(e){}if(o.last!==td){o.n=o.last===yd?(o.n||0)+1:1;o.last=td;ls(k,JSON.stringify(o))}document.getElementById('stN').textContent=o.n})();
 window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h==='expresiones'){if(sub.frases!=='expresiones'||cur!=='frases'){sub.frases='expresiones';ls(SK,JSON.stringify(sub));show('frases')}return}if(h==='frases'&&sub.frases==='expresiones'){sub.frases='frases';ls(SK,JSON.stringify(sub));show('frases');return}if(TABS[h]&&h!==cur)show(h)});
-var start=location.hash.slice(1);if(start==='expresiones'){sub.frases='expresiones';ls(SK,JSON.stringify(sub));start='frases'}if(!TABS[start])start=ls(TK)||'libro';if(!TABS[start])start='libro';
+var start=location.hash.slice(1);if(start==='expresiones'){sub.frases='expresiones';ls(SK,JSON.stringify(sub));start='frases'}else if(start==='frases'&&sub.frases==='expresiones'){sub.frases='frases';ls(SK,JSON.stringify(sub))}if(!TABS[start])start=ls(TK)||'libro';if(!TABS[start])start='libro';
 show(start);
 /* precarga la otra parte para que cambiar de pestaña sea instantáneo */
 setTimeout(function(){if(lv()==='5A'){ensure('libro5');ensure('guia5')}else{ensure('libro');ensure('guia')}},1200);

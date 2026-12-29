@@ -4,26 +4,59 @@
   var STORAGE_KEY = 'ql_israel_v1';
   var AUDIO_BASE = 'app/audio/israel/';
 
-  function loadState() {
+  // Shared store: israel.html and this engine use the SAME state object,
+  // so practice answers/checks are never overwritten by the page's saves.
+  function normalize(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+    if (!o.checks || typeof o.checks !== 'object') o.checks = {};
+    if (!o.notes || typeof o.notes !== 'object') o.notes = {};
+    if (!o.answers || typeof o.answers !== 'object') o.answers = {};
+    return o;
+  }
+  function readDisk() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var o = JSON.parse(raw);
-        if (o && typeof o === 'object') {
-          o.checks = o.checks || {};
-          o.notes = o.notes || {};
-          o.answers = o.answers || {};
-          return o;
-        }
-      }
+      if (raw) return normalize(JSON.parse(raw));
     } catch (e) {}
-    return { checks: {}, notes: {}, answers: {} };
+    return null;
   }
-  function saveState(state) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  function createStore() {
+    var st = readDisk() || normalize({});
+    var store = {
+      state: st,
+      // Merge-on-save: anything written to disk by someone else is kept,
+      // and our in-memory values win for the keys we hold.
+      save: function () {
+        var disk = readDisk();
+        var out = {};
+        var k;
+        if (disk) for (k in disk) out[k] = disk[k];
+        for (k in st) out[k] = st[k];
+        ['checks', 'notes', 'answers'].forEach(function (field) {
+          var merged = {};
+          if (disk && disk[field]) for (var a in disk[field]) merged[a] = disk[field][a];
+          for (var b in st[field]) merged[b] = st[field][b];
+          out[field] = merged;
+          st[field] = merged;
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(out)); } catch (e) {}
+      },
+      // Pull disk values into the same object (keeps object identity).
+      sync: function () {
+        var disk = readDisk();
+        if (!disk) return st;
+        ['checks', 'notes', 'answers'].forEach(function (field) {
+          for (var a in disk[field]) if (!(a in st[field])) st[field][a] = disk[field][a];
+        });
+        return st;
+      }
+    };
+    return store;
   }
+  var store = global.__israelStore || (global.__israelStore = createStore());
+  var state = store.state;
+  function saveState() { store.save(); }
 
-  var state = loadState();
   var current = { day: null, practice: null, step: 0, media: null, recorder: null, chunks: [] };
   var synthUtter = null;
 
@@ -32,7 +65,7 @@
 
   function practiceLabels() {
     return [
-      { id: 1, key: 'p1', short: 'Práctica 1', title: 'Conversación', tag: 'IA · 30 min', cls: 't-ia' },
+      { id: 1, key: 'p1', short: 'Práctica 1', title: 'Conversación', tag: 'Conversación · 30 min', cls: 't-ia' },
       { id: 2, key: 'p2', short: 'Práctica 2', title: 'Listening + Shadowing', tag: 'Listening · 30 min', cls: 't-ls' },
       { id: 3, key: 'p3', short: 'Práctica 3', title: 'Gramática + Como nativo', tag: 'QL + App · 30 min', cls: 't-ql' },
       { id: 4, key: 'p4', short: 'Práctica 4', title: 'Producción', tag: 'Producción · 30 min', cls: 't-pr' }
@@ -66,35 +99,71 @@
     return d;
   }
 
-  function stopAudio() {
-    if (current.media) {
-      try { current.media.pause(); current.media.currentTime = 0; } catch (e) {}
-      current.media = null;
+  // ---- Audio: one reusable <audio> element, played synchronously inside the tap
+  // (iOS Safari drops the user gesture if play() is deferred), with playbackRate for slow mode.
+  var player = null;
+  var playSeq = 0;
+  var unlocked = false;
+  var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+
+  function getPlayer() {
+    if (player) return player;
+    player = document.getElementById('israelAudioPlayer');
+    if (!player) {
+      player = new Audio();
+      player.id = 'israelAudioPlayer';
+      player.preload = 'auto';
+      player.style.display = 'none';
+      (document.body || document.documentElement).appendChild(player);
+      player.setAttribute('playsinline', '');
+      player.setAttribute('webkit-playsinline', '');
+      try { player.playsInline = true; } catch (e) {}
     }
-    if (synthUtter && window.speechSynthesis) {
-      try { speechSynthesis.cancel(); } catch (e) {}
-      synthUtter = null;
-    }
+    return player;
   }
 
-  function playSrc(src, onEnd) {
-    stopAudio();
-    if (!src) { if (onEnd) onEnd(false); return; }
-    var a = new Audio(src);
-    current.media = a;
-    a.onended = function () { if (onEnd) onEnd(true); };
-    a.onerror = function () { if (onEnd) onEnd(false); };
-    a.play().catch(function () { if (onEnd) onEnd(false); });
-    return a;
+  function setRate(a, rate) {
+    var r = (rate && rate < 0.85) ? 0.7 : 1;
+    try { a.defaultPlaybackRate = r; } catch (e) {}
+    try { a.playbackRate = r; } catch (e) {}
+    try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+  }
+
+  function stopAudio() {
+    playSeq++;
+    if (player) {
+      try { player.pause(); } catch (e) {}
+      player.onended = null;
+      player.onerror = null;
+    }
+    if (window.speechSynthesis) {
+      try { speechSynthesis.cancel(); } catch (e) {}
+    }
+    synthUtter = null;
+  }
+
+  // Call inside any tap so iOS unlocks the shared element for later plays.
+  function unlockAudio() {
+    if (unlocked) return;
+    unlocked = true;
+    try {
+      var a = getPlayer();
+      if (!a.getAttribute('src')) {
+        a.src = SILENT;
+        var p = a.play();
+        if (p && p.then) p.then(function () { try { a.pause(); } catch (e) {} }).catch(function () { unlocked = false; });
+      }
+    } catch (e) {}
   }
 
   function speakFallback(text, voiceHint, rate, onEnd) {
-    stopAudio();
     if (!window.speechSynthesis || !text) { if (onEnd) onEnd(false); return; }
+    try { speechSynthesis.cancel(); } catch (e) {}
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
-    u.rate = rate || 0.92;
-    var voices = speechSynthesis.getVoices() || [];
+    u.rate = (rate && rate < 0.85) ? 0.7 : (rate || 0.95);
+    var voices = [];
+    try { voices = speechSynthesis.getVoices() || []; } catch (e) {}
     var preferFemale = voiceHint === 'f';
     var pick = voices.find(function (v) {
       return v.lang && v.lang.indexOf('en') === 0 && (preferFemale ? /female|samantha|victoria|karen|zira|aria|jenny/i.test(v.name) : /male|daniel|alex|david|andrew|guy/i.test(v.name));
@@ -102,26 +171,56 @@
     if (pick) u.voice = pick;
     u.onend = function () { if (onEnd) onEnd(true); };
     synthUtter = u;
-    speechSynthesis.speak(u);
+    try { speechSynthesis.speak(u); } catch (e) { if (onEnd) onEnd(false); }
   }
 
-  function audioPath(day, kind, n) {
-    // kinds: q (question), m (model), pass, sh (shadow)
-    var name = 'd' + day + '-' + kind + (n != null ? n : '') + '.mp3';
-    return AUDIO_BASE + name;
+  function audioName(day, kind, n) {
+    // kinds: q (question), m (model), pass, sh (shadow), nat (native expression)
+    return 'd' + day + '-' + kind + (n != null ? n : '');
+  }
+
+  function hasAudio(name) {
+    var m = global.ISRAEL_AUDIO;
+    if (!m) return false;
+    if (Array.isArray(m)) return m.indexOf(name) !== -1;
+    return !!m[name];
+  }
+
+  function playFile(name, text, voiceHint, rate, onEnd) {
+    stopAudio();
+    var seq = playSeq;
+    if (!hasAudio(name)) {
+      speakFallback(text, voiceHint, rate, onEnd);
+      return;
+    }
+    var a = getPlayer();
+    var fellBack = false;
+    function fallback() {
+      if (fellBack || seq !== playSeq) return;
+      fellBack = true;
+      speakFallback(text, voiceHint, rate, onEnd);
+    }
+    a.onended = function () { if (seq === playSeq && onEnd) onEnd(true); };
+    a.onerror = fallback;
+    try {
+      a.src = AUDIO_BASE + name + '.mp3';
+    } catch (e) { fallback(); return; }
+    setRate(a, rate);
+    var p;
+    try { p = a.play(); } catch (e) { fallback(); return; }
+    setRate(a, rate);
+    if (p && p.then) {
+      p.then(function () { if (seq === playSeq) setRate(a, rate); }).catch(function (err) {
+        // AbortError happens when a newer tap stops this clip: not a failure.
+        if (err && err.name === 'AbortError') return;
+        fallback();
+      });
+    }
+    unlocked = true;
   }
 
   function playLine(day, kind, n, text, voiceHint, rate, onEnd) {
-    var src = audioPath(day, kind, n);
-    var a = new Audio(src);
-    a.onloadeddata = function () {
-      playSrc(src, onEnd);
-    };
-    a.onerror = function () {
-      speakFallback(text, voiceHint, rate, onEnd);
-    };
-    // trigger load
-    a.load();
+    playFile(audioName(day, kind, n), text, voiceHint, rate, onEnd);
   }
 
   function ensureOverlay() {
@@ -239,6 +338,7 @@
 
     var t = turns[step - 1];
     var prevAns = saved['t' + (step - 1)] || '';
+    if (prevAns === '(skipped)') prevAns = '';
     sheet.innerHTML = headerHTML(day, 1, step, total) +
       '<div class="pr-bubble them">' +
         '<div class="pr-who">' + (p.partner.split('·')[0].trim()) + '</div>' +
@@ -270,7 +370,7 @@
     $('#prNext').onclick = function () {
       var ansEl = $('#prAns');
       var val = ansEl ? (ansEl.value || '').trim() : '';
-      saveAnswer(day, 1, 't' + (step - 1), val || '(skipped)');
+      saveAnswer(day, 1, 't' + (step - 1), val);
       current.step = step + 1;
       setHash(day, 1, current.step);
       renderPractice();
@@ -366,7 +466,7 @@
         row.innerHTML = '<div><b>' + s.en + '</b><span>' + s.es + '</span></div>' +
           '<div class="pr-inline">' +
             '<button type="button" class="pill-btn blush pr-sh-play" data-i="' + i + '">Play</button>' +
-            '<button type="button" class="pill-btn coffee pr-sh-mark" data-i="' + i + '">' + (doneSh[i] ? '✓ Repetida' : 'Ya la repetí') + '</button>' +
+            '<button type="button" class="pill-btn coffee pr-sh-mark" data-i="' + i + '">' + (doneSh[i] ? 'Repetida' : 'Ya la repetí') + '</button>' +
           '</div>';
         wrap.appendChild(row);
       });
@@ -381,7 +481,7 @@
           var i = +b.getAttribute('data-i');
           doneSh[i] = true;
           saveAnswer(day, 2, 'shadowDone', doneSh);
-          b.textContent = '✓ Repetida';
+          b.textContent = 'Repetida';
           b.closest('.pr-sh-row').classList.add('done');
         };
       });
@@ -519,9 +619,11 @@
         card.innerHTML = '<b>' + n.expr + '</b><span class="note-script">' + (n.sounds || '') + '</span>' +
           '<p>' + n.es + '</p><p class="pr-ex">' + n.ex + '</p>' +
           '<button type="button" class="pill-btn blush pr-nat-play">Escuchar</button>';
-        card.querySelector('.pr-nat-play').onclick = function () {
-          speakFallback(n.expr + '. ' + n.ex, 'f', 0.9);
-        };
+        (function (idx) {
+          card.querySelector('.pr-nat-play').onclick = function () {
+            playLine(day, 'nat', idx + 1, n.expr + '. ' + n.ex, 'f', 0.9);
+          };
+        })(native.indexOf(n));
         nat.appendChild(card);
       });
       $('#prClose').onclick = closePractice;
@@ -679,6 +781,49 @@
     }
   }
 
+  function persistVisibleInputs() {
+    var day = current.day, p = current.practice, step = current.step;
+    if (!day || !p) return;
+    var ans = document.getElementById('prAns');
+    if (ans && p === 1 && step >= 1) saveAnswer(day, 1, 't' + (step - 1), (ans.value || '').trim());
+    var tx = document.getElementById('prText');
+    if (tx && p === 4) saveAnswer(day, 4, 'text', tx.value);
+    var fill = document.getElementById('prFill');
+    if (fill && p === 3 && step >= 1) saveAnswer(day, 3, 'd' + (step - 1), (fill.value || '').trim().toLowerCase());
+  }
+
+  function goToStep(step) {
+    current.step = Math.max(0, step);
+    setHash(current.day, current.practice, current.step);
+    renderPractice();
+    var ov = document.getElementById('practiceOverlay');
+    if (ov) ov.scrollTop = 0;
+  }
+
+  function addPrevButton() {
+    if (!current.practice || current.step <= 0) return;
+    var sheet = document.getElementById('practiceSheet');
+    if (!sheet || sheet.querySelector('#prPrev')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pill-btn blush pr-prev';
+    b.id = 'prPrev';
+    b.innerHTML = '<svg class="ic"><use href="#i-back"/></svg> Anterior';
+    b.onclick = function () {
+      persistVisibleInputs();
+      goToStep(current.step - 1);
+    };
+    // Prefer the last action row; otherwise append one.
+    var rows = sheet.querySelectorAll('.pr-actions');
+    var target = rows.length ? rows[rows.length - 1] : null;
+    if (!target) {
+      target = document.createElement('div');
+      target.className = 'pr-actions';
+      sheet.appendChild(target);
+    }
+    target.insertBefore(b, target.firstChild);
+  }
+
   function renderPractice() {
     stopAudio();
     var p = current.practice;
@@ -686,6 +831,7 @@
     else if (p === 2) renderP2();
     else if (p === 3) renderP3();
     else if (p === 4) renderP4();
+    addPrevButton();
   }
 
   function parseHash() {
@@ -695,29 +841,109 @@
     return { day: +m[1], practice: +m[2], step: m[3] ? (+m[3] - 1) : 0 };
   }
 
-  function enhanceDayCard(card, dayNum) {
-    if (!card || card.querySelector('.practice-launch')) return;
-    var tasks = card.querySelector('.chk-list');
-    if (!tasks) return;
-    var launch = document.createElement('div');
-    launch.className = 'practice-launch';
-    launch.innerHTML = '<p class="note-script" style="margin:0 0 8px">Hazlas una por una aquí dentro</p>';
-    var row = document.createElement('div');
-    row.className = 'practice-btns';
-    practiceLabels().forEach(function (meta) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'practice-btn';
-      b.innerHTML = '<span class="blk-tag ' + meta.cls + '">' + meta.short + '</span><b>' + meta.title + '</b>';
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function dayChecks(day) {
+    var arr = state.checks[String(day)];
+    var out = [false, false, false, false];
+    if (Array.isArray(arr)) for (var i = 0; i < 4; i++) out[i] = !!arr[i];
+    return out;
+  }
+
+  function practiceDesc(day, idx) {
+    var d = getDayData(day);
+    if (!d) return '';
+    if (idx === 1) return d.p1 && d.p1.partner ? 'Platica con ' + d.p1.partner.split('·')[0].trim() : 'Responde en inglés';
+    if (idx === 2) return d.p2 && d.p2.title ? d.p2.title : 'Escucha y repite';
+    if (idx === 3) return d.p3 && d.p3.topic ? d.p3.topic : 'Drills y expresiones';
+    if (idx === 4) return d.p4 && d.p4.mode === 'voice' ? 'Escribe o graba tu producción' : 'Escribe tu producción';
+    return '';
+  }
+
+  function practiceButtonsHTML(day) {
+    var checks = dayChecks(day);
+    return practiceLabels().map(function (meta, i) {
+      var done = checks[i];
+      return '<button type="button" class="practice-btn' + (done ? ' is-done' : '') + '" data-day="' + day + '" data-pr="' + meta.id + '">' +
+        '<span class="pb-top"><span class="blk-tag ' + meta.cls + '">' + meta.short + '</span>' +
+        '<span class="pb-state">' + (done ? '<svg class="ic"><use href="#i-check"/></svg> Lista' : '30 min') + '</span></span>' +
+        '<b>' + meta.title + '</b>' +
+        '<small>' + esc(practiceDesc(day, meta.id)) + '</small>' +
+      '</button>';
+    }).join('');
+  }
+
+  function bindPracticeButtons(root) {
+    $$('.practice-btn[data-pr]', root).forEach(function (b) {
       b.onclick = function (e) {
         e.preventDefault();
         e.stopPropagation();
-        openPractice(dayNum, meta.id, 0);
+        openPractice(+b.getAttribute('data-day'), +b.getAttribute('data-pr'), 0);
       };
-      row.appendChild(b);
     });
-    launch.appendChild(row);
-    card.insertBefore(launch, tasks);
+  }
+
+  function enhanceDayCard(card, dayNum) {
+    if (!card || card.querySelector('.practice-launch')) return;
+    var launch = document.createElement('div');
+    launch.className = 'practice-launch';
+    var checks = dayChecks(dayNum);
+    var n = checks.filter(Boolean).length;
+    launch.innerHTML = '<div class="pl-head"><p class="note-script">Hazlas una por una aquí dentro</p><span class="pl-count">' + n + '/4</span></div>' +
+      '<div class="practice-btns">' + practiceButtonsHTML(dayNum) + '</div>';
+    bindPracticeButtons(launch);
+    var notes = card.querySelector('.note-det');
+    var oldList = card.querySelector('.chk-list');
+    if (oldList) card.replaceChild(launch, oldList);
+    else if (notes) card.insertBefore(launch, notes);
+    else card.appendChild(launch);
+  }
+
+  function nextPractice(day) {
+    var checks = dayChecks(day);
+    for (var i = 0; i < 4; i++) if (!checks[i]) return i + 1;
+    return 0;
+  }
+
+  function renderTodayCard(day, opts) {
+    var host = document.getElementById('hoyCard');
+    if (!host) return;
+    opts = opts || {};
+    day = Math.max(1, Math.min(54, day || 1));
+    var checks = dayChecks(day);
+    var n = checks.filter(Boolean).length;
+    var next = nextPractice(day);
+    var focus = opts.focus || '';
+    var dateLabel = opts.date || '';
+    var rows = practiceLabels().map(function (meta, i) {
+      var done = checks[i];
+      var isNext = (i + 1) === next;
+      return '<button type="button" class="hoy-row' + (done ? ' is-done' : '') + (isNext ? ' is-next' : '') + '" data-day="' + day + '" data-pr="' + meta.id + '">' +
+        '<span class="hoy-num">' + (done ? '<svg class="ic"><use href="#i-check"/></svg>' : meta.id) + '</span>' +
+        '<span class="hoy-body"><b>' + meta.short + ' · ' + meta.title + '</b><small>' + esc(practiceDesc(day, meta.id)) + '</small></span>' +
+        '<span class="hoy-state">' + (done ? 'Lista' : (isNext ? 'Sigue' : 'Pendiente')) + '</span>' +
+      '</button>';
+    }).join('');
+    var mainLabel = n === 0 ? 'Empezar Práctica 1' : (next ? 'Continuar con Práctica ' + next : 'Repasar Práctica 1');
+    host.innerHTML =
+      '<span class="tape butter" style="top:-8px;left:26px;transform:rotate(-4deg)"></span>' +
+      '<div class="hoy-head">' +
+        '<div><span class="sec-kicker">' + (opts.before ? 'Tu plan empieza pronto' : (opts.after ? 'Plan terminado' : 'Tu tarea de hoy')) + '</span>' +
+        '<h2 class="hoy-title">Hoy · <em>Día ' + day + '</em></h2></div>' +
+        '<span class="hoy-frac">' + n + '/4</span>' +
+      '</div>' +
+      (focus ? '<p class="hoy-focus">' + esc(focus) + '</p>' : '') +
+      (dateLabel ? '<p class="hoy-date">' + esc(dateLabel) + '</p>' : '') +
+      '<div class="hoy-list">' + rows + '</div>' +
+      '<button type="button" class="pill-btn coffee hoy-main" id="hoyMainBtn">' + mainLabel + ' <svg class="ic"><use href="#i-plane"/></svg></button>' +
+      (n === 4 ? '<p class="hoy-done-note note-script">¡Día completo! Qué bonito avance.</p>' : '<p class="hoy-tip">Hazlas en orden, directo aquí en tu link.</p>');
+    $$('.hoy-row', host).forEach(function (b) {
+      b.onclick = function () { openPractice(+b.getAttribute('data-day'), +b.getAttribute('data-pr'), 0); };
+    });
+    var main = document.getElementById('hoyMainBtn');
+    if (main) main.onclick = function () { openPractice(day, next || 1, 0); };
   }
 
   function bootFromHash() {
@@ -739,10 +965,14 @@
     open: openPractice,
     close: closePractice,
     enhanceDayCard: enhanceDayCard,
+    renderTodayCard: renderTodayCard,
+    nextPractice: nextPractice,
+    dayChecks: dayChecks,
     practiceLabels: practiceLabels,
     getState: function () { return state; },
-    reloadState: function () { state = loadState(); return state; }
+    reloadState: function () { return store.sync(); }
   };
+
 
   document.addEventListener('DOMContentLoaded', function () {
     ensureOverlay();

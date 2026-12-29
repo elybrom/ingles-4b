@@ -95,7 +95,7 @@ Object.assign(window.ISRAEL_PRACTICES, {
     p3: {
       topic: "Fechas, números y deletreo bajo presión",
       intro: "Repasa ordinales (eighteenth, second) y números grandes (two and a half months) para que no titubees.",
-      appLink: { label: "Abrir Spelling / Alfabeto 5A", href: "./#quiz" },
+      appLink: { label: "Abrir Spelling en mi Libro 5A", href: "./#libro" },
       drills: [
         { type: "mc", q: "¿Cómo se dice '18 de febrero' en inglés?", opts: ["February eighteen", "February eighteenth", "Eighteen of February"], ans: 1, tip: "Fechas con ordinal: eighteenth." },
         { type: "fill", before: "I'm staying for two and a ", after: " months.", answers: ["half"], tip: "'Two and a half months' = dos meses y medio." },

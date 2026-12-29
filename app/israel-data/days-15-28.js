@@ -35,7 +35,7 @@ Object.assign(window.ISRAEL_PRACTICES, {
     p3: {
       topic: "Vocabulario de aeropuerto y deletreo",
       intro: "Domina la diferencia entre 'checked bag' (documentada), 'carry-on' (de mano), 'aisle' (se pronuncia /ail/, pasillo) y 'layover' (escala).",
-      appLink: { label: "Abrir Spelling / Alfabeto 5A", href: "./#quiz" },
+      appLink: { label: "Abrir Spelling en mi Libro 5A", href: "./#libro" },
       drills: [
         { type: "mc", q: "¿Qué significa 'carry-on bag'?", opts: ["Maleta que llevas contigo en cabina", "Maleta perdida", "Maleta que va en bodega"], ans: 0, tip: "'Carry-on' = equipaje de mano en cabina." },
         { type: "fill", before: "I would prefer an ", after: " seat (pasillo), please.", answers: ["aisle"], tip: "Se escribe 'aisle' y se pronuncia 'ail'." },

@@ -776,6 +776,61 @@ body.practice-open{overflow:hidden}
 .practice-btn b{font-family:var(--serif);font-size:13.5px;color:var(--espresso);line-height:1.15;font-weight:600}
 .practice-btn .blk-tag{margin-bottom:0}
 
+
+/* ===== Hoy card (top) ===== */
+.hoy-card{
+  position:relative;margin:18px 0 4px;padding:18px 15px 16px;
+  background:linear-gradient(165deg,var(--paper) 0%,var(--blush-wash) 100%);
+  border-radius:20px;box-shadow:0 14px 32px -14px rgba(178,90,104,.35), 0 0 0 1.5px rgba(248,212,214,.9);
+  scroll-margin-top:70px;
+}
+.hoy-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hoy-title{margin:2px 0 0;font-family:var(--serif);font-size:27px;line-height:1.05;color:var(--espresso);font-weight:600}
+.hoy-title em{color:var(--rose);font-weight:500}
+.hoy-frac{font-family:var(--script);font-size:24px;font-weight:700;color:var(--coffee);padding:1px 11px;border-radius:999px;background:var(--butter)}
+.hoy-focus{margin:8px 0 0;font-family:var(--serif);font-size:16px;color:var(--espresso);line-height:1.25}
+.hoy-date{margin:2px 0 0;font-family:var(--script);font-size:19px;color:var(--mocha)}
+.hoy-list{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.hoy-row{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  border:0;border-radius:14px;padding:9px 11px;background:var(--paper);
+  box-shadow:0 2px 8px -4px rgba(61,35,20,.2);cursor:pointer;
+}
+.hoy-row.is-next{box-shadow:0 0 0 1.5px var(--rose), 0 4px 12px -6px rgba(178,90,104,.4)}
+.hoy-row.is-done{background:linear-gradient(160deg,var(--blue-wash),var(--paper))}
+.hoy-num{
+  flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--sand);color:var(--coffee);font-family:var(--serif);font-weight:700;font-size:15px;
+}
+.hoy-row.is-next .hoy-num{background:var(--blush);color:var(--espresso)}
+.hoy-row.is-done .hoy-num{background:var(--coffee);color:var(--paper)}
+.hoy-num .ic{width:15px;height:15px}
+.hoy-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.hoy-body b{font-family:var(--serif);font-size:14.5px;color:var(--espresso);font-weight:600;line-height:1.2}
+.hoy-body small{font-size:12px;color:var(--mocha);line-height:1.3;margin-top:1px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hoy-state{font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--mocha)}
+.hoy-row.is-next .hoy-state{color:var(--rose)}
+.hoy-row.is-done .hoy-state{color:var(--blue-ink)}
+.hoy-main{width:100%;justify-content:center;padding:12px 16px;font-size:15px}
+.hoy-tip{margin:8px 0 0;text-align:center;font-size:12px;color:var(--mocha)}
+.hoy-done-note{display:block;text-align:center;margin:8px 0 0;font-size:21px;color:var(--rose)}
+
+/* practice buttons completion */
+.pl-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.pl-head .note-script{margin:0}
+.pl-count{font-family:var(--script);font-size:19px;font-weight:700;color:var(--coffee)}
+.practice-btn .pb-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+.practice-btn .pb-state{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--mocha)}
+.practice-btn .pb-state .ic{width:12px;height:12px}
+.practice-btn small{font-size:11.5px;line-height:1.3;color:var(--mocha);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.practice-btn.is-done{box-shadow:inset 0 0 0 1.5px rgba(94,56,35,.35), 0 2px 8px -4px rgba(61,35,20,.18)}
+.practice-btn.is-done .pb-state{color:var(--coffee)}
+.agenda-go{
+  margin-top:7px;border:0;border-radius:999px;padding:6px 12px;background:var(--paper);
+  box-shadow:0 2px 6px -3px rgba(61,35,20,.25);font:700 12px var(--sans);color:var(--coffee);cursor:pointer;
+}
+.pr-prev{display:inline-flex;align-items:center;gap:4px}
+.pr-prev .ic{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -861,6 +916,9 @@ body.practice-open{overflow:hidden}
     </div>
   </section>
 
+  <!-- HOY: prácticas del día, arriba de todo -->
+  <section class="hoy-card" id="hoyCard" aria-label="Prácticas de hoy"></section>
+
   <div class="divider" aria-hidden="true"><svg width="48" height="16"><use href="#i-olive"/></svg></div>
 
   <!-- 2. STAGGERED 2-COLUMN PINTEREST PINBOARD (4 PHASES) -->
@@ -945,7 +1003,7 @@ body.practice-open{overflow:hidden}
     <div class="sec-head">
       <span class="sec-kicker">Agenda diaria · 2 horas</span>
       <h2 class="sec-title">Cuatro bloques de <em>30 min</em></h2>
-      <span class="sec-script">hábito bonito, sin saturarte</span>
+      <span class="sec-script">4 prácticas, una por una, aquí en tu link</span>
     </div>
 
     <div class="journal-page">
@@ -957,26 +1015,30 @@ body.practice-open{overflow:hidden}
 
       <div class="agenda-item">
         <span class="agenda-time">30m</span>
-        <span class="hl hl-pink">Conversación con IA</span>
-        <p>15 min de roleplay del tema del día (sin traductor) + 15 min de correcciones para sonar natural.</p>
+        <span class="hl hl-pink">Práctica 1 · Conversación</span>
+        <p>Responde en inglés, una por una, las preguntas de tu compañero de conversación. Escucha cada pregunta, escribe tu respuesta y compara con el modelo.</p>
+        <button type="button" class="agenda-go" data-today-pr="1">Abrir Práctica 1 de hoy</button>
       </div>
 
       <div class="agenda-item">
         <span class="agenda-time">30m</span>
-        <span class="hl hl-blue">Listening + Shadowing</span>
-        <p>Video o enseñanza bíblica corta con subtítulos en inglés; pausa frase por frase y repítela en voz alta.</p>
+        <span class="hl hl-blue">Práctica 2 · Listening + Shadowing</span>
+        <p>Escucha el audio del día (normal o lento), contesta las preguntas de comprensión y repite en voz alta las frases de shadowing.</p>
+        <button type="button" class="agenda-go" data-today-pr="2">Abrir Práctica 2 de hoy</button>
       </div>
 
       <div class="agenda-item">
         <span class="agenda-time">30m</span>
-        <span class="hl hl-butter">Quick Learning + Tu app</span>
-        <p>20 min en tu libro 5A / plataforma QL + 10 min en <a href="./#expresiones">Expresiones como nativo</a> con audio normal y lento.</p>
+        <span class="hl hl-butter">Práctica 3 · Gramática + Como nativo</span>
+        <p>Resuelve los drills de gramática del día y escucha las expresiones como nativo. Si quieres, sigue con tu libro 5A en <a href="./#libro">tu app</a>.</p>
+        <button type="button" class="agenda-go" data-today-pr="3">Abrir Práctica 3 de hoy</button>
       </div>
 
       <div class="agenda-item">
         <span class="agenda-time">30m</span>
-        <span class="hl hl-sand">Producción propia</span>
-        <p>Párrafo de 6–8 líneas o nota de voz de 2 min contando tu día o resumiendo un pasaje en inglés.</p>
+        <span class="hl hl-sand">Práctica 4 · Producción</span>
+        <p>Escribe o graba tu producción en inglés del día y revisa tu checklist antes de marcarla como lista.</p>
+        <button type="button" class="agenda-go" data-today-pr="4">Abrir Práctica 4 de hoy</button>
       </div>
     </div>
   </section>
@@ -1048,7 +1110,7 @@ body.practice-open{overflow:hidden}
 
   <footer class="signoff">
     <span class="big-script">You've got this, Eli — nos vemos en Jerusalén</span>
-    <p>Progreso guardado en <strong>ql_israel_v1</strong> sin tocar tu cuaderno ni tu avance 4B/5A.</p>
+    <p>Tu progreso se guarda solo en este celular, sin tocar tu cuaderno ni tu avance de inglés.</p>
     <div class="signoff-links">
       <a href="./">Volver a mi app</a>
       <a href="./#expresiones">Como nativo</a>
@@ -1058,11 +1120,12 @@ body.practice-open{overflow:hidden}
 </main>
 
 
-<script src="app/israel-data/days-1-14.js"></script>
-<script src="app/israel-data/days-15-28.js"></script>
-<script src="app/israel-data/days-29-42.js"></script>
-<script src="app/israel-data/days-43-54.js"></script>
-<script src="app/israel-data/practices-engine.js"></script>
+<script src="app/israel-data/days-1-14.js?v=p3"></script>
+<script src="app/israel-data/days-15-28.js?v=p3"></script>
+<script src="app/israel-data/days-29-42.js?v=p3"></script>
+<script src="app/israel-data/days-43-54.js?v=p3"></script>
+<script src="app/israel-data/audio-manifest.js?v=p3"></script>
+<script src="app/israel-data/practices-engine.js?v=p3"></script>
 
 <script>
 (function(){
@@ -1083,22 +1146,12 @@ function getTodayDayNum(){
   return Math.round((todayMid - startMid) / 86400000) + 1;
 }
 
-function loadState(){
-  try{
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      var obj = JSON.parse(raw);
-      if(obj && typeof obj === 'object'){
-        obj.checks = obj.checks || {};
-        obj.notes = obj.notes || {};
-        return obj;
-      }
-    }
-  }catch(e){}
-  return { checks:{}, notes:{} };
-}
-var state = loadState();
+var state = (window.__israelStore && window.__israelStore.state) || { checks:{}, notes:{}, answers:{} };
+state.checks = state.checks || {};
+state.notes = state.notes || {};
+state.answers = state.answers || {};
 function saveState(){
+  if(window.__israelStore){ window.__israelStore.save(); return; }
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
 }
 
@@ -1402,7 +1455,7 @@ function updateProgressUI(){
   document.getElementById('blocksDoneLabel').textContent = totalBlocks + ' / 216 bloques · ' + fullDays + '/54 días';
   document.getElementById('pbarFill').style.width = pct + '%';
 }
-window.__israelRefreshProgress = function(){ try{ updateProgressUI(); renderWeekSummary(); renderDays(); }catch(e){} };
+window.__israelRefreshProgress = function(){ try{ updateProgressUI(); renderWeekSummary(); renderDays(); renderTodayCard(); }catch(e){} };
 
 var todayNum = getTodayDayNum();
 var clampedToday = Math.max(1, Math.min(54, todayNum));
@@ -1491,49 +1544,6 @@ function renderDays(){
       h3.textContent = item[0];
       card.appendChild(h3);
 
-      var listEl = document.createElement('div');
-      listEl.className = 'chk-list';
-
-      for(var i=0; i<4; i++){
-        (function(idx){
-          var row = document.createElement('div');
-          row.className = 'chk-row' + (checks[idx] ? ' checked' : '');
-          row.setAttribute('role','checkbox');
-          row.setAttribute('aria-checked', checks[idx] ? 'true' : 'false');
-          row.tabIndex = 0;
-
-          row.innerHTML =
-            '<span class="chk-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>' +
-            '<span class="chk-body">' +
-              '<span class="blk-tag ' + BLOCK_META[idx].cls + '">' + BLOCK_META[idx].label + '</span>' +
-              '<span class="chk-txt">' + item[idx + 1] + '</span>' +
-            '</span>';
-
-          function toggle(){
-            var arr = Array.isArray(state.checks[String(dayNum)]) ? state.checks[String(dayNum)].slice(0,4) : [false,false,false,false];
-            while(arr.length < 4) arr.push(false);
-            arr[idx] = !arr[idx];
-            state.checks[String(dayNum)] = arr;
-            saveState();
-
-            row.classList.toggle('checked', arr[idx]);
-            row.setAttribute('aria-checked', arr[idx] ? 'true' : 'false');
-            var c = getDayCount(dayNum);
-            var cntEl = document.getElementById('cnt-' + dayNum);
-            if(cntEl) cntEl.textContent = c + '/4';
-            card.classList.toggle('is-done', c === 4);
-            updateProgressUI();
-            renderWeekSummary();
-          }
-          row.onclick = toggle;
-          row.onkeydown = function(e){
-            if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
-          };
-          listEl.appendChild(row);
-        })(i);
-      }
-      card.appendChild(listEl);
-
       var existingNote = state.notes[String(dayNum)] || '';
       var det = document.createElement('details');
       det.className = 'note-det';
@@ -1568,6 +1578,23 @@ function renderDays(){
       if(window.__israelPractices) window.__israelPractices.enhanceDayCard(card, dayNum);
     })(d);
   }
+}
+
+function renderTodayCard(){
+  if(!window.__israelPractices || !window.__israelPractices.renderTodayCard) return;
+  var item = PLAN[clampedToday - 1] || [];
+  window.__israelPractices.renderTodayCard(clampedToday, {
+    focus: item[0] || '',
+    date: fmtDate(dateForDay(clampedToday)),
+    before: todayNum < 1,
+    after: todayNum > 54
+  });
+}
+
+function openTodayPractice(n){
+  if(!window.__israelPractices) return;
+  var p = n || window.__israelPractices.nextPractice(clampedToday) || 1;
+  window.__israelPractices.open(clampedToday, p, 0);
 }
 
 function jumpToToday(){
@@ -1673,16 +1700,20 @@ document.getElementById('quizToggle').onclick = function(){
 };
 
 document.getElementById('heroTodayBtn').onclick = function(){
-  jumpToToday();
-  setTimeout(function(){
-    if(window.__israelPractices) window.__israelPractices.open(clampedToday, 1, 0);
-  }, 350);
+  var card = document.getElementById('hoyCard');
+  if(card) card.scrollIntoView({ behavior:'smooth', block:'start' });
+  openTodayPractice(0);
 };
+
+document.querySelectorAll('[data-today-pr]').forEach(function(btn){
+  btn.onclick = function(){ openTodayPractice(+btn.getAttribute('data-today-pr')); };
+});
 
 updateCountdown();
 updateProgressUI();
 renderWeekBar();
 renderDays();
+renderTodayCard();
 renderRoleplays();
 renderVocab();
 })();
