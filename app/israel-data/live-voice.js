@@ -5,9 +5,9 @@
   'use strict';
 
   // Replaced with the live ElevenLabs agent_id once created.
-  var AGENT_ID = '__ELEVENLABS_AGENT_ID__';
+  var AGENT_ID = 'agent_2301mb8w1ysyfbqrvza1wk3vw4m7';
   var MIN_COMPLETE_SECS = 120; // 2 minutes to auto-mark Práctica 1 done
-  var CLIENT_CDN = 'https://esm.sh/@elevenlabs/client@0.2.0';
+  var CLIENT_CDN = 'https://esm.sh/@elevenlabs/client@1.45.0';
 
   var sdkPromise = null;
   var session = {
@@ -62,7 +62,7 @@
     var sampleQs = turns.slice(0, 4).map(function (t, i) {
       return (i + 1) + '. ' + (t.q || '');
     }).join(' ');
-    var scenario = intro + (sampleQs ? ' Suggested flow: ' + sampleQs : '');
+    var scenario = 'Role: ' + partner + '. ' + intro + (sampleQs ? ' Suggested flow: ' + sampleQs : '');
     var goal = p1.aiPrompt || ('Practice ' + (focus || intro) + ' with short A2-friendly turns and gentle corrections.');
     return {
       day: String(day),
@@ -353,7 +353,7 @@
           day: ctx.day,
           topic: ctx.topic,
           scenario: ctx.scenario,
-          partner: ctx.partner,
+          partner: ctx.partnerShort,
           goal: ctx.goal
         },
         onConnect: function () {
