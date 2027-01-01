@@ -307,12 +307,23 @@
 
     if (step === 0) {
       sheet.innerHTML = headerHTML(day, 1, 0, total) +
+        '<div class="p1-live-card">' +
+          '<span class="tape blush" style="top:-8px;right:18px;transform:rotate(3deg)"></span>' +
+          '<div class="p1-live-top"><span class="blk-tag t-ia">Voz en tiempo real · estilo EWA</span></div>' +
+          '<h3>Habla en vivo con tu tutora</h3>' +
+          '<p>Toca el botón, habla en inglés en voz alta y tu tutora te responde al instante con correcciones suaves.</p>' +
+          '<button type="button" class="pill-btn coffee p1-live-btn" id="prLiveBtn"><svg class="ic"><use href="#i-mic"/></svg> Hablar en vivo</button>' +
+        '</div>' +
+        '<div class="p1-fallback-head"><span class="note-script">O hazla guiada paso a paso</span></div>' +
         '<p class="pr-intro">' + p.intro + '</p>' +
         '<div class="pr-partner"><span class="note-script">' + p.partner + '</span></div>' +
         '<div class="pr-actions">' +
-          '<button type="button" class="pill-btn coffee" id="prNext">Empezar conversación</button>' +
+          '<button type="button" class="pill-btn blush" id="prNext">Práctica guiada por pasos</button>' +
           '<button type="button" class="pill-btn blush" id="prCopyAI">Copiar prompt para IA</button>' +
         '</div>';
+      $('#prLiveBtn').onclick = function () {
+        if (global.__israelLive) global.__israelLive.open(day, { autoStart: true });
+      };
       $('#prNext').onclick = function () { current.step = 1; setHash(day, 1, 1); renderPractice(); };
       $('#prCopyAI').onclick = function () { copyText(p.aiPrompt || '', this); };
       $('#prClose').onclick = closePractice;
@@ -937,11 +948,18 @@
       (focus ? '<p class="hoy-focus">' + esc(focus) + '</p>' : '') +
       (dateLabel ? '<p class="hoy-date">' + esc(dateLabel) + '</p>' : '') +
       '<div class="hoy-list">' + rows + '</div>' +
-      '<button type="button" class="pill-btn coffee hoy-main" id="hoyMainBtn">' + mainLabel + ' <svg class="ic"><use href="#i-plane"/></svg></button>' +
-      (n === 4 ? '<p class="hoy-done-note note-script">¡Día completo! Qué bonito avance.</p>' : '<p class="hoy-tip">Hazlas en orden, directo aquí en tu link.</p>');
+      '<div class="hoy-ctas">' +
+        '<button type="button" class="pill-btn coffee hoy-live-btn" id="hoyLiveBtn"><svg class="ic"><use href="#i-mic"/></svg> Hablar en vivo</button>' +
+        '<button type="button" class="pill-btn blush hoy-main" id="hoyMainBtn">' + mainLabel + ' <svg class="ic"><use href="#i-plane"/></svg></button>' +
+      '</div>' +
+      (n === 4 ? '<p class="hoy-done-note note-script">¡Día completo! Qué bonito avance.</p>' : '<p class="hoy-tip">Habla en vivo con tu tutora o haz las 4 prácticas en orden aquí dentro.</p>');
     $$('.hoy-row', host).forEach(function (b) {
       b.onclick = function () { openPractice(+b.getAttribute('data-day'), +b.getAttribute('data-pr'), 0); };
     });
+    var liveBtn = document.getElementById('hoyLiveBtn');
+    if (liveBtn) liveBtn.onclick = function () {
+      if (global.__israelLive) global.__israelLive.open(day, { autoStart: true });
+    };
     var main = document.getElementById('hoyMainBtn');
     if (main) main.onclick = function () { openPractice(day, next || 1, 0); };
   }
@@ -968,6 +986,7 @@
     renderTodayCard: renderTodayCard,
     nextPractice: nextPractice,
     dayChecks: dayChecks,
+    markDone: markPracticeDone,
     practiceLabels: practiceLabels,
     getState: function () { return state; },
     reloadState: function () { return store.sync(); }
