@@ -436,7 +436,7 @@
     var ov = document.getElementById('liveVoiceOverlay');
     if (ov) ov.hidden = true;
     document.body.classList.remove('practice-open');
-    if (/^#(en-vivo|dia-d+-en-vivo)$/i.test(location.hash || '')) {
+    if (/^#(en-vivo|dia-\d+-en-vivo)$/i.test(location.hash || '')) {
       history.replaceState(null, '', session.prevHash || '#plan54');
     }
   }
@@ -445,7 +445,7 @@
     opts = opts || {};
     var d = Math.max(1, Math.min(54, Number(day) || getTodayDay()));
     session.day = d;
-    if (location.hash && !/^#(en-vivo|dia-d+-en-vivo)$/i.test(location.hash)) {
+    if (location.hash && !/^#(en-vivo|dia-\d+-en-vivo)$/i.test(location.hash)) {
       session.prevHash = location.hash;
     }
     // Close practice overlay if open so layers don't stack
@@ -473,7 +473,7 @@
   function parseLiveHash() {
     var h = (location.hash || '').replace(/^#/, '');
     if (/^en-vivo$/i.test(h)) return { day: getTodayDay() };
-    var m = h.match(/^dia-(d+)-en-vivo$/i);
+    var m = h.match(/^dia-(\d+)-en-vivo$/i);
     if (m) return { day: +m[1] };
     return null;
   }
